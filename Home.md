@@ -67,8 +67,7 @@ The goal is to reproduce the main genomic and transcriptomic analyses using the 
 | 26 May | Project presentation                      |
 
 ## Plan for long running times
-The following steps require long computation times and should be 
-submitted as **batch jobs** on UPPMAX (sbatch), not run interactively:
+The following steps require long computation times and should be submitted as **batch jobs** on UPPMAX (sbatch), not run interactively:
 
 | Step                  | Software      | Estimated time      |
 |-----------------------|---------------|---------------------|
