@@ -102,20 +102,6 @@ Genome-analysis/
 │   └── 07_DE_analysis/
 ├── code/                  # all scripts and sbatch files
 └── data/
-└── metadata/
-└── sample_information.csv
+
 ```
-
-## Metadata
-A metadata table (`sample_information.csv`) will be maintained with information about all samples:
-
-| SRA_ID    | Sample       | Condition   |Time        |Type     |Platform  |
-|-----------|--------------|-------------|------------|---------|----------|
-| CRR809859 | N. japonicum | -           | -          | WGS     | Illumina |
-| -         | Control_1    | Control     | 0h (20°C)  | RNA-seq | Illumina |
-| -         | Control_2    | Control     | 0h (20°C)  | RNA-seq | Illumina |
-| -         | Control_3    | Control     | 0h (20°C)  | RNA-seq | Illumina |
-| -         | Heat_1       | Heat stress | 12h (42°C) | RNA-seq | Illumina |
-| -         | Heat_2       | Heat stress | 12h (42°C) | RNA-seq | Illumina |
-| -         | Heat_3       | Heat stress | 12h (42°C) | RNA-seq | Illumina |
 
