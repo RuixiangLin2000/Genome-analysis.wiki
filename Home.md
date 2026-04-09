@@ -87,7 +87,7 @@ submitted as **batch jobs** on UPPMAX (sbatch), not run interactively:
 - **Home directory quota**: 32 Gb — monitor regularly with `uquota -u ruixi`
 
 ## Directory structure
-...
+```
 Genome-analysis/
 ├── raw_data/
 │   ├── genomics_chr3/     # soft links to Nanopore, Illumina, Hi-C
@@ -105,7 +105,7 @@ Genome-analysis/
 └── data/
 └── metadata/
 └── sample_information.csv
-...
+```
 
 ## Metadata
 A metadata table (`sample_information.csv`) will be maintained with information about all samples:
