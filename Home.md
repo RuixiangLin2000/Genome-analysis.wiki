@@ -119,8 +119,3 @@ A metadata table (`sample_information.csv`) will be maintained with information 
 | -         | Heat_2       | Heat stress | 12h (42°C) | RNA-seq | Illumina |
 | -         | Heat_3       | Heat stress | 12h (42°C) | RNA-seq | Illumina |
 
-## File naming conventions
-- Use informative names with underscores, no spaces
-- Keep raw data with original SRA names
-- Compressed files (.gz) wherever possible
-- All code saved to GitHub repository
