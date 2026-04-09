@@ -1,0 +1,104 @@
+Welcome to the Genome-analysis wiki!
+# Genome Analysis Project - Niphotrichum japonicum
+
+# Overview of the project
+This project re-analyzes the data from Zhou et al. (2023): 
+*Chromosome-level genome assembly of Niphotrichum japonicum provides new insights into heat stress responses in mosses* (Frontiers in Plant Science). 
+The goal is to reproduce the main genomic and transcriptomic analyses using the original sequencing data.
+
+## Goals
+- Assemble and annotate a portion (chromosome 3) of the *N. japonicum* genome
+- Evaluate the quality of the assembly
+- Identify differentially expressed genes (DEGs) between control and heat stress conditions (42°C, 12h)
+- Understand the bioinformatics workflow for genome assembly, annotation and expression analysis
+
+## Type of sample
+- Gametophyte tissue of *Niphotrichum japonicum* (moss), collected from Qianshan, Anqing, Anhui Province, China
+- Heat stress experiment: plants cultured at 42°C for 12h vs control at 20°C
+
+## Type of data
+| Data type                         | Files                                    | Usage                   |
+|-----------------------------------|------------------------------------------|-------------------------|
+| Nanopore long reads               | `chr3_clean_nanopore.fq.gz`              | Genome assembly         |
+| Illumina short reads (paired-end) | `chr3_illumina_R1/R2.fastq.gz`           | Polishing assembly      |
+| Hi-C reads (paired-end)           | `chr3_hiC_R1/R2.fastq.gz`                | Scaffolding (extra)     |
+| Illumina whole genome             | `CRR809859_f1/r2.fq.gz`                  | Polishing support       |
+| RNA-seq (paired-end)              | `Control_1-3`, `Heat_treated_42_12h_1-3` | Differential expression |
+
+# Which analyses / softwares
+
+# Time frame
+## Checkpoints(from course schedule)
+|Date    |Goal                                       |
+|--------|-------------------------------------------|
+| 10 Apr | Project plan                              |
+| 15 Apr | Genome assembly complete                  |
+| 16 Apr | Compulsory lab: Genome assembly           |
+| 21 Apr | Genome polishing + assembly evaluation    |
+| 24 Apr | Genome masking                            |
+| 28 Apr | Compulsory lab: Annotation                |
+| 5 May  | Annotation complete                       |
+| 8 May  | RNA trimming                              |
+| 11 May | Compulsory lab: RNA mapping               |
+| 13 May | Read counting                             |
+| 19 May | Compulsory lab: DE analysis               |
+| 22 May | Wiki complete                             |
+| 26 May | Project presentation                      |
+
+## Plan for long running times
+The following steps require long computation times and should be 
+submitted as **batch jobs** on UPPMAX (sbatch), not run interactively:
+
+| Step                  | Software      | Estimated time      |
+|-----------------------|---------------|---------------------|
+| Genome assembly       | Flye          | ~5h (16 cores)      |
+| Assembly polishing    | Pilon         | ~12h (2 cores)      |
+| Repeat masking        | RepeatMasker  | ~1h 40min (4 cores) |
+| Structural annotation | BRAKER3       | ~3h (16 cores)      |
+| RNA-seq read counting | featureCounts | ~12h (1 core)       |
+
+# Data management plan
+
+## Storage locations
+- **Raw data**: stored in `/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/` (do NOT copy, use soft links only)
+- **Working directory**: `/home/ruixi/Genome-analysis/`
+- **Large intermediate files** (e.g. BAM files): `/proj/uppmax2026-1-61/nobackup/work/ruixi/`
+- **Home directory quota**: 32 Gb — monitor regularly with `uquota -u ruixi`
+
+## Directory structure
+Genome-analysis/
+├── raw_data/
+│   ├── genomics_chr3/     # soft links to Nanopore, Illumina, Hi-C
+│   ├── transcriptomic/    # soft links to RNA-seq data
+│   └── whole_genome/      # soft links to WGS Illumina data
+├── analyses/
+│   ├── 01_QC/
+│   ├── 02_assembly/
+│   ├── 03_polishing/
+│   ├── 04_evaluation/
+│   ├── 05_masking/
+│   ├── 06_annotation/
+│   └── 07_DE_analysis/
+├── code/                  # all scripts and sbatch files
+└── data/
+└── metadata/
+└── sample_information.csv
+
+## Metadata
+A metadata table (`sample_information.csv`) will be maintained with information about all samples:
+
+| SRA_ID    | Sample       | Condition   |Time        |Type     |Platform  |
+|-----------|--------------|-------------|------------|---------|----------|
+| CRR809859 | N. japonicum | -           | -          | WGS     | Illumina |
+| -         | Control_1    | Control     | 0h (20°C)  | RNA-seq | Illumina |
+| -         | Control_2    | Control     | 0h (20°C)  | RNA-seq | Illumina |
+| -         | Control_3    | Control     | 0h (20°C)  | RNA-seq | Illumina |
+| -         | Heat_1       | Heat stress | 12h (42°C) | RNA-seq | Illumina |
+| -         | Heat_2       | Heat stress | 12h (42°C) | RNA-seq | Illumina |
+| -         | Heat_3       | Heat stress | 12h (42°C) | RNA-seq | Illumina |
+
+## File naming conventions
+- Use informative names with underscores, no spaces
+- Keep raw data with original SRA names
+- Compressed files (.gz) wherever possible
+- All code saved to GitHub repository
