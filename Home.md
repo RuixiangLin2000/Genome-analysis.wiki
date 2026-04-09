@@ -26,7 +26,28 @@ The goal is to reproduce the main genomic and transcriptomic analyses using the 
 | RNA-seq (paired-end)              | `Control_1-3`, `Heat_treated_42_12h_1-3` | Differential expression |
 
 # Which analyses / softwares
+## Basic analyses (required)
+| Step | Software | Input | Output |
+|------|----------|-------|--------|
+| Quality control | FastQC | Raw reads (.fq.gz) | QC report |
+| Reads trimming | Trimmomatic | Raw reads | Trimmed reads |
+| Quality control (post-trim) | FastQC | Trimmed reads | QC report |
+| Genome assembly | Flye | Nanopore reads | Contigs (.fasta) |
+| Assembly polishing | Pilon | Contigs + Illumina reads | Polished assembly |
+| Assembly evaluation | QUAST + BUSCO | Polished assembly | Quality metrics |
+| Repeat masking | RepeatMasker | Polished assembly | Masked assembly |
+| Structural annotation | BRAKER3 | Masked assembly + RNA-seq | Gene models (.gff) |
+| Functional annotation | eggNOGmapper | Predicted proteins | Functional annotation |
+| RNA mapping | HISAT2 | Trimmed RNA-seq reads | BAM files |
+| Read counting | HTSeq / featureCounts | BAM + GFF | Count table |
+| Differential expression | DESeq2 (R) | Count table | DEGs list |
 
+## Extra analyses (optional, for higher grade)
+- Hi-C scaffolding with **Yahs**
+- Assembly evaluation with **Merqury**
+- Synteny comparison with *Ceratodon purpureus* using **BLAST + ACT**
+- GO enrichment analysis with **rrvgo**
+- Unique gene identification with **OrthoFinder**
 # Time frame
 ## Checkpoints(from course schedule)
 |Date    |Goal                                       |
@@ -66,6 +87,7 @@ submitted as **batch jobs** on UPPMAX (sbatch), not run interactively:
 - **Home directory quota**: 32 Gb — monitor regularly with `uquota -u ruixi`
 
 ## Directory structure
+...
 Genome-analysis/
 ├── raw_data/
 │   ├── genomics_chr3/     # soft links to Nanopore, Illumina, Hi-C
@@ -83,6 +105,7 @@ Genome-analysis/
 └── data/
 └── metadata/
 └── sample_information.csv
+...
 
 ## Metadata
 A metadata table (`sample_information.csv`) will be maintained with information about all samples:
