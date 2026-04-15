@@ -42,6 +42,8 @@ The goal is to reproduce the main genomic and transcriptomic analyses using the 
 | Read counting | HTSeq / featureCounts | BAM + GFF | Count table |
 | Differential expression | DESeq2 (R) | Count table | DEGs list |
 
+### Genome assembly
+
 ## Extra analyses (optional, for higher grade)
 - Scaffold assembly with Hi-C data (Yahs) 
 - Gene enrichment analysis for DEGs (rrvgo)
