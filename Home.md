@@ -43,6 +43,40 @@ The goal is to reproduce the main genomic and transcriptomic analyses using the 
 | Differential expression | DESeq2 (R) | Count table | DEGs list |
 
 ### Genome assembly
+- Tools: Flye v2.9.6
+- Flye was chosen for de novo assembly of Nanopore long reads, as it is specifically designed for long-read sequencing data and can handle large ukaryotic genomes efficiently.
+- Input: 
+Nanopore long reads: `chr3_clean_nanopore.fq.gz`
+Total read length: 10,024,814,876 bp
+Reads N50/N90: 27,021 / 7,196 bp
+Minimum overlap set to: 7,000 bp
+- Command：
+```bash
+flye \
+  --nano-raw /home/ruixi/Genome-analysis/raw_data/genomics_chr3/chr3_clean_nanopore.fq.gz \
+  --out-dir /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3 \
+  --threads 2
+```
+- Parameters
+| Parameter | Value | Description |
+|-----------|-------|-------------|
+| `--nano-raw` | `chr3_clean_nanopore.fq.gz` | Input Nanopore reads (raw, not corrected) |
+| `--out-dir` | `flye_chr3/` | Output directory for assembly results |
+| `--threads` | 2 | Number of CPU threads |
+
+- Execution：
+Submitted as UPPMAX batch job (Job ID: 4916265)
+Cores: 2
+Time allocated: 12 hours
+Submitted from: `/home/ruixi/Genome-analysis/code/flye_assembly.sh`
+
+- Expected output
+`assembly.fasta` — final assembly
+`assembly_info.txt` — assembly statistics (contig lengths, coverage, etc.)
+`flye.log` — full log of the assembly process
+
+- Results
+*To be updated after job completion.*
 
 ## Extra analyses (optional, for higher grade)
 - Scaffold assembly with Hi-C data (Yahs) 
