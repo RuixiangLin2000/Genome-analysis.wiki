@@ -43,11 +43,9 @@ The goal is to reproduce the main genomic and transcriptomic analyses using the 
 | Differential expression | DESeq2 (R) | Count table | DEGs list |
 
 ## Extra analyses (optional, for higher grade)
-- Hi-C scaffolding with **Yahs**
-- Assembly evaluation with **Merqury**
-- Synteny comparison with *Ceratodon purpureus* using **BLAST + ACT**
-- GO enrichment analysis with **rrvgo**
-- Unique gene identification with **OrthoFinder**
+- Scaffold assembly with Hi-C data (Yahs) 
+- Gene enrichment analysis for DEGs (rrvgo)
+
 # Time frame
 ## Checkpoints(from course schedule)
 |Date    |Goal                                       |
@@ -71,10 +69,10 @@ The following steps require long computation times and should be submitted as **
 
 | Step                  | Software      | Estimated time      |
 |-----------------------|---------------|---------------------|
-| Genome assembly       | Flye          | ~5h (16 cores)      |
-| Assembly polishing    | Pilon         | ~12h (2 cores)      |
-| Repeat masking        | RepeatMasker  | ~1h 40min (4 cores) |
-| Structural annotation | BRAKER3       | ~3h (16 cores)      |
+| Genome assembly       | Flye          | ~48h (1-2 cores)    |
+| Assembly polishing    | Pilon         | ~24h (2 cores, including read mapping)      |
+| Repeat masking        | RepeatMasker  | ~8h (2 cores) |
+| Structural annotation | BRAKER3       | ~24h RNA mapping + ~8h annotation (1 core)     |
 | RNA-seq read counting | featureCounts | ~12h (1 core)       |
 
 # Data management plan
