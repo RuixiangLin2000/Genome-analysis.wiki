@@ -42,45 +42,106 @@ The goal is to reproduce the main genomic and transcriptomic analyses using the 
 | Read counting | HTSeq / featureCounts | BAM + GFF | Count table |
 | Differential expression | DESeq2 (R) | Count table | DEGs list |
 
-### Genome assembly
-#### Tools
+## Quality Control
+
+### Tool
+FastQC
+
+### Rationale
+Quality control was performed on all Illumina reads (genomic and 
+transcriptomic) before trimming and downstream analyses, to assess 
+read quality, adapter contamination, and other potential issues.
+
+### Input files
+- Genomic Illumina reads: `chr3_illumina_R1.fastq.gz`, `chr3_illumina_R2.fastq.gz`
+- Transcriptomic RNA-seq reads: `Control_1-3` and `Heat_treated_42_12h_1-3` (f1/r2)
+
+### Command
+```bash
+fastqc \
+  /home/ruixi/Genome-analysis/raw_data/genomics_chr3/chr3_illumina_R1.fastq.gz \
+  /home/ruixi/Genome-analysis/raw_data/genomics_chr3/chr3_illumina_R2.fastq.gz \
+  /home/ruixi/Genome-analysis/raw_data/transcriptomic/*.fq.gz \
+  -o /home/ruixi/Genome-analysis/analyses/01_QC/
+```
+
+### Results - chr3_illumina_R1
+| Measure | Value |
+|---------|-------|
+| Total Sequences | 20,979,851 |
+| Total Bases | 3.1 Gbp |
+| Sequence length | 30-150 bp |
+| %GC | 41% |
+| Poor quality sequences | 0 |
+
+**Summary:**
+| Module | Status |
+|--------|--------|
+| Basic Statistics | ✅ Pass |
+| Per base sequence quality | ✅ Pass |
+| Per tile sequence quality | ✅ Pass |
+| Per sequence quality scores | ✅ Pass |
+| Per base sequence content | ⚠️ Warning |
+| Per sequence GC content | ✅ Pass |
+| Per base N content | ✅ Pass |
+| Sequence Length Distribution | ⚠️ Warning |
+| Sequence Duplication Levels | ⚠️ Warning |
+| Overrepresented sequences | ✅ Pass |
+| Adapter Content | ✅ Pass |
+
+### Interpretation
+Overall data quality is high. Warnings observed in:
+- **Per base sequence content**: common in Illumina data, not a concern
+- **Sequence Length Distribution**: reads range from 30-150 bp, normal for 
+this library type
+- **Sequence Duplication Levels**: expected in genome sequencing, not a concern
+
+No adapter contamination detected. GC content (41%) is consistent with 
+the reported genome GC content in the original paper (41.86%).
+
+Trimmomatic will be applied for light trimming to remove low quality 
+bases at read ends, even though the data quality is already high.
+
+
+## Genome assembly
+### Tools
 Flye v2.9.6
 
-#### Reason
+### Reason
 Flye was chosen for de novo assembly of Nanopore long reads, as it is specifically designed for long-read sequencing data and can handle large ukaryotic genomes efficiently.
 
-#### Input
+### Input
 - Nanopore long reads: `chr3_clean_nanopore.fq.gz`
 - Total read length: 10,024,814,876 bp
 - Reads N50/N90: 27,021 / 7,196 bp
 - Minimum overlap set to: 7,000 bp
 
-#### Command
+### Command
 ```bash
 flye \
   --nano-raw /home/ruixi/Genome-analysis/raw_data/genomics_chr3/chr3_clean_nanopore.fq.gz \
   --out-dir /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3 \
   --threads 2
 ```
-#### Parameters
+### Parameters
 | Parameter | Value | Description |
 |-----------|-------|-------------|
 | `--nano-raw` | `chr3_clean_nanopore.fq.gz` | Input Nanopore reads (raw, not corrected) |
 | `--out-dir` | `flye_chr3/` | Output directory for assembly results |
 | `--threads` | 2 | Number of CPU threads |
 
-#### Execution：
+### Execution：
 Submitted as UPPMAX batch job (Job ID: 4916265)
 - Cores: 2
 - Time allocated: 12 hours
 - Submitted from: `/home/ruixi/Genome-analysis/code/flye_assembly.sh`
 
-#### Expected output
+### Expected output
 - `assembly.fasta` — final assembly
 - `assembly_info.txt` — assembly statistics (contig lengths, coverage, etc.)
 - `flye.log` — full log of the assembly process
 
-#### Results
+### Results
 *To be updated after job completion.*
 
 ## Extra analyses (optional, for higher grade)
