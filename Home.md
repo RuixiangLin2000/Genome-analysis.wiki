@@ -103,8 +103,28 @@ only once, with 66.96% of sequences remaining if deduplicated.
 No adapter contamination detected. GC content (41%) is consistent with 
 the reported genome GC content in the original paper (41.86%).
 
-Trimmomatic will be applied for light trimming to remove low quality 
-bases at read ends, even though the data quality is already high.
+### Post-trimming QC (FastQC)
+
+| Measure | Pre-trimming | Post-trimming |
+|---------|-------------|---------------|
+| Total Sequences | 20,979,851 | 20,736,932 |
+| Sequence length | 30-150 bp | 36-150 bp |
+| %GC | 41% | 41% |
+| Poor quality sequences | 0 | 0 |
+
+**Changes after trimming:**
+- Sequence Duplication Levels remains as warning (67% remaining if 
+  deduplicated), consistent with pre-trimming result. This is expected 
+  as duplication levels reflect sequencing depth, not read quality.
+- Minimum read length increased from 30 bp to 36 bp, consistent 
+  with MINLEN:36 parameter
+- Per base sequence quality remained high throughout, confirming 
+  the raw data was already of good quality
+- Overall 98.84% of read pairs were retained, with only 0.03% dropped
+
+
+The trimmed reads are ready for use in downstream analyses (Pilon 
+assembly polishing).
 
 
 ## Genome assembly
