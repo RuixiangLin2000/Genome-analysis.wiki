@@ -106,15 +106,37 @@ the reported genome GC content in the original paper (41.86%).
 ### Post-trimming QC (FastQC)
 ### Command
 ```bash
+trimmomatic PE \
+  /home/ruixi/Genome-analysis/raw_data/genomics_chr3/chr3_illumina_R1.fastq.gz \
+  /home/ruixi/Genome-analysis/raw_data/genomics_chr3/chr3_illumina_R2.fastq.gz \
+  /home/ruixi/Genome-analysis/analyses/01_QC/trimmed/chr3_illumina_R1_trimmed.fastq.gz \
+  /home/ruixi/Genome-analysis/analyses/01_QC/trimmed/chr3_illumina_R1_unpaired.fastq.gz \
+  /home/ruixi/Genome-analysis/analyses/01_QC/trimmed/chr3_illumina_R2_trimmed.fastq.gz \
+  /home/ruixi/Genome-analysis/analyses/01_QC/trimmed/chr3_illumina_R2_unpaired.fastq.gz \
+  ILLUMINACLIP:$EBROOTTRIMMOMATIC/adapters/TruSeq3-PE.fa:2:30:10 \
+  LEADING:3 \
+  TRAILING:3 \
+  SLIDINGWINDOW:4:15 \
+  MINLEN:36 \
+  -threads 2
 fastqc \
   /home/ruixi/Genome-analysis/analyses/01_QC/trimmed/chr3_illumina_R1_trimmed.fastq.gz \
   /home/ruixi/Genome-analysis/analyses/01_QC/trimmed/chr3_illumina_R2_trimmed.fastq.gz \
   -o /home/ruixi/Genome-analysis/analyses/01_QC/
 ```
+### Parameters
+| Parameter | Value | Rationale |
+|-----------|-------|-----------|
+| `ILLUMINACLIP` | `TruSeq3-PE.fa:2:30:10` | TruSeq3 adapter used based on library preparation method stated in the paper; 2:30:10 are Trimmomatic recommended standard values |
+| `LEADING` | 3 | Conservative threshold chosen as raw data quality was already high |
+| `TRAILING` | 3 | Conservative threshold chosen as raw data quality was already high |
+| `SLIDINGWINDOW` | 4:15 | Standard parameters recommended by Trimmomatic documentation |
+| `MINLEN` | 36 | Standard minimum length for downstream analyses |
+| `-threads` | 2 | Maximum allowed cores on UPPMAX for this course |
 
 | Measure | Pre-trimming | Post-trimming |
 |---------|-------------|---------------|
-| Total Sequences | 20,979,851 | 20,736,932 |
+| Total Sequences | 20,979,851(100%) | 20,736,932(98.84%) |
 | Sequence length | 30-150 bp | 36-150 bp |
 | %GC | 41% | 41% |
 | Poor quality sequences | 0 | 0 |
