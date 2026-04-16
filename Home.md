@@ -116,9 +116,7 @@ Flye was chosen for de novo assembly of Nanopore long reads, as it is specifical
 
 ### Input
 - Nanopore long reads: `chr3_clean_nanopore.fq.gz`
-- Total read length: 10,024,814,876 bp
-- Reads N50/N90: 27,021 / 7,196 bp
-- Minimum overlap set to: 7,000 bp
+
 
 ### Command
 ```bash
