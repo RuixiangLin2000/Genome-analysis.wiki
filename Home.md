@@ -151,11 +151,11 @@ fastqc \
 ### Results Comparison
 | Measure | Pre-trimming | Post-trimming |
 |---------|-------------|---------------|
-| Total Sequences | 20,979,851(100%) | 20,736,932(98.84%) |
+| Total Sequences | 20,979,851(100%) | 20,736,932(98.84%) both surviving; 6,777 (0.03%) dropped |
 | Sequence length Distribution| 30-150 bp range, majority at 150 bp | 36-150 bp range, majority at 150 bp |
 | %GC | 41% | 41% |
 | Sequence Duplication Levels | ⚠️ Warning (66.96% remaining if deduplicated) | ⚠️ Warning (67% remaining if deduplicated) |
-| Per base sequence content | ⚠️ Warning | ⚠️ Warning |
+| Per base sequence quality | ✅ Pass (Q35-36 throughout) | ✅ Pass (Q35-36 throughout) |
 | Adapter Content | ✅ Pass (no contamination) | ✅ Pass (no contamination) |
 | Poor quality sequences | 0 | 0 |
 
