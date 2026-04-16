@@ -127,11 +127,11 @@ fastqc \
 ### Parameters
 | Parameter | Value | Rationale |
 |-----------|-------|-----------|
-| `ILLUMINACLIP` | `TruSeq3-PE.fa:2:30:10` | TruSeq3 adapter used based on library preparation method stated in the paper; 2:30:10 are Trimmomatic recommended standard values |
-| `LEADING` | 3 | Conservative threshold chosen as raw data quality was already high |
-| `TRAILING` | 3 | Conservative threshold chosen as raw data quality was already high |
-| `SLIDINGWINDOW` | 4:15 | Standard parameters recommended by Trimmomatic documentation |
-| `MINLEN` | 36 | Standard minimum length for downstream analyses |
+| `ILLUMINACLIP` | `TruSeq3-PE.fa:2:30:10` | Standard value from Trimmomatic documentations |
+| `LEADING` | 3 | Standard value from Trimmomatic documentation |
+| `TRAILING` | 3 | Standard value from Trimmomatic documentation |
+| `SLIDINGWINDOW` | 4:15 | Standard value from Trimmomatic documentation |
+| `MINLEN` | 36 | Standard value from Trimmomatic documentation |
 | `-threads` | 2 | Maximum allowed cores on UPPMAX for this course |
 
 | Measure | Pre-trimming | Post-trimming |
