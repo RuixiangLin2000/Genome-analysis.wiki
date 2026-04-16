@@ -104,6 +104,10 @@ No adapter contamination detected. GC content (41%) is consistent with
 the reported genome GC content in the original paper (41.86%).
 
 ## Reads trimming
+
+### Tool
+Trimmomatic/0.39-Java-17
+
 ### Command
 ```bash
 trimmomatic PE \
@@ -131,6 +135,10 @@ trimmomatic PE \
 | `-threads` | 2 | Maximum allowed cores on UPPMAX for this course |
 
 ## Quality control (post-trim)
+
+### Tool
+FastQC
+
 ### command
 ```
 bash
