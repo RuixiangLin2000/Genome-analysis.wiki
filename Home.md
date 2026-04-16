@@ -131,9 +131,9 @@ flye \
 | `--threads` | 2 | Number of CPU threads |
 
 ### Execution：
-Submitted as UPPMAX batch job (Job ID: 4916265)
+Submitted as UPPMAX batch job (Job ID: 4917626)
 - Cores: 2
-- Time allocated: 12 hours
+- Time allocated: 48 hours
 - Submitted from: `/home/ruixi/Genome-analysis/code/flye_assembly.sh`
 
 ### Expected output
