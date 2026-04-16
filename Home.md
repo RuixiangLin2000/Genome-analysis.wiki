@@ -129,6 +129,8 @@ fastqc \
   the raw data was already of good quality
 - Overall 98.84% of read pairs were retained, with only 0.03% dropped
 
+Results for R2 are consistent with R1, showing the same warnings 
+and similar quality metrics.
 
 The trimmed reads are ready for use in downstream analyses (Pilon 
 assembly polishing).
