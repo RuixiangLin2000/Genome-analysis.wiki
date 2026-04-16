@@ -104,6 +104,13 @@ No adapter contamination detected. GC content (41%) is consistent with
 the reported genome GC content in the original paper (41.86%).
 
 ### Post-trimming QC (FastQC)
+### Command
+```bash
+fastqc \
+  /home/ruixi/Genome-analysis/analyses/01_QC/trimmed/chr3_illumina_R1_trimmed.fastq.gz \
+  /home/ruixi/Genome-analysis/analyses/01_QC/trimmed/chr3_illumina_R2_trimmed.fastq.gz \
+  -o /home/ruixi/Genome-analysis/analyses/01_QC/
+```
 
 | Measure | Pre-trimming | Post-trimming |
 |---------|-------------|---------------|
