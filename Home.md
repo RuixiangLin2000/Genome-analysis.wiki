@@ -127,7 +127,7 @@ fastqc \
 ### Parameters
 | Parameter | Value | Rationale |
 |-----------|-------|-----------|
-| `ILLUMINACLIP` | `TruSeq3-PE.fa:2:30:10` | Standard value from Trimmomatic documentations |
+| `ILLUMINACLIP` | `TruSeq3-PE.fa:2:30:10` | Standard value from Trimmomatic documentation |
 | `LEADING` | 3 | Standard value from Trimmomatic documentation |
 | `TRAILING` | 3 | Standard value from Trimmomatic documentation |
 | `SLIDINGWINDOW` | 4:15 | Standard value from Trimmomatic documentation |
