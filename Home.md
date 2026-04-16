@@ -103,8 +103,8 @@ only once, with 66.96% of sequences remaining if deduplicated.
 No adapter contamination detected. GC content (41%) is consistent with 
 the reported genome GC content in the original paper (41.86%).
 
-### Post-trimming QC (FastQC)
-### Command
+### Reads trimming
+#### Command
 ```bash
 trimmomatic PE \
   /home/ruixi/Genome-analysis/raw_data/genomics_chr3/chr3_illumina_R1.fastq.gz \
@@ -119,12 +119,8 @@ trimmomatic PE \
   SLIDINGWINDOW:4:15 \
   MINLEN:36 \
   -threads 2
-fastqc \
-  /home/ruixi/Genome-analysis/analyses/01_QC/trimmed/chr3_illumina_R1_trimmed.fastq.gz \
-  /home/ruixi/Genome-analysis/analyses/01_QC/trimmed/chr3_illumina_R2_trimmed.fastq.gz \
-  -o /home/ruixi/Genome-analysis/analyses/01_QC/
 ```
-### Parameters
+#### Parameters
 | Parameter | Value | Rationale |
 |-----------|-------|-----------|
 | `ILLUMINACLIP` | `TruSeq3-PE.fa:2:30:10` | Standard value from Trimmomatic documentation |
@@ -134,6 +130,17 @@ fastqc \
 | `MINLEN` | 36 | Standard value from Trimmomatic documentation |
 | `-threads` | 2 | Maximum allowed cores on UPPMAX for this course |
 
+### Quality control (post-trim)
+#### command
+```
+bash
+fastqc \
+  /home/ruixi/Genome-analysis/analyses/01_QC/trimmed/chr3_illumina_R1_trimmed.fastq.gz \
+  /home/ruixi/Genome-analysis/analyses/01_QC/trimmed/chr3_illumina_R2_trimmed.fastq.gz \
+  -o /home/ruixi/Genome-analysis/analyses/01_QC/
+```
+
+#### Results Comparison
 | Measure | Pre-trimming | Post-trimming |
 |---------|-------------|---------------|
 | Total Sequences | 20,979,851(100%) | 20,736,932(98.84%) |
