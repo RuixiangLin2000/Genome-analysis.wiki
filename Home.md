@@ -103,8 +103,8 @@ only once, with 66.96% of sequences remaining if deduplicated.
 No adapter contamination detected. GC content (41%) is consistent with 
 the reported genome GC content in the original paper (41.86%).
 
-### Reads trimming
-#### Command
+## Reads trimming
+### Command
 ```bash
 trimmomatic PE \
   /home/ruixi/Genome-analysis/raw_data/genomics_chr3/chr3_illumina_R1.fastq.gz \
@@ -120,7 +120,7 @@ trimmomatic PE \
   MINLEN:36 \
   -threads 2
 ```
-#### Parameters
+### Parameters
 | Parameter | Value | Rationale |
 |-----------|-------|-----------|
 | `ILLUMINACLIP` | `TruSeq3-PE.fa:2:30:10` | Standard value from Trimmomatic documentation |
@@ -130,8 +130,8 @@ trimmomatic PE \
 | `MINLEN` | 36 | Standard value from Trimmomatic documentation |
 | `-threads` | 2 | Maximum allowed cores on UPPMAX for this course |
 
-### Quality control (post-trim)
-#### command
+## Quality control (post-trim)
+### command
 ```
 bash
 fastqc \
@@ -140,7 +140,7 @@ fastqc \
   -o /home/ruixi/Genome-analysis/analyses/01_QC/
 ```
 
-#### Results Comparison
+### Results Comparison
 | Measure | Pre-trimming | Post-trimming |
 |---------|-------------|---------------|
 | Total Sequences | 20,979,851(100%) | 20,736,932(98.84%) |
