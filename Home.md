@@ -137,9 +137,7 @@ Submitted as UPPMAX batch job (Job ID: 4917626)
 - Submitted from: `/home/ruixi/Genome-analysis/code/flye_assembly.sh`
 
 ### Expected output
-- `assembly.fasta` — final assembly
-- `assembly_info.txt` — assembly statistics (contig lengths, coverage, etc.)
-- `flye.log` — full log of the assembly process
+
 
 ### Results
 *To be updated after job completion.*
