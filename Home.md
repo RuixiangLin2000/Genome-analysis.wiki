@@ -45,7 +45,7 @@ The goal is to reproduce the main genomic and transcriptomic analyses using the 
 ## Quality Control
 
 ### Tool
-FastQC
+FastQC(version 0.12.1)
 
 ### Rationale
 Quality control was performed on all Illumina reads (genomic and 
@@ -137,7 +137,7 @@ trimmomatic PE \
 ## Quality control (post-trim)
 
 ### Tool
-FastQC
+FastQC(version 0.12.1)
 
 ### command
 ```
