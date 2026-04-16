@@ -152,8 +152,11 @@ fastqc \
 | Measure | Pre-trimming | Post-trimming |
 |---------|-------------|---------------|
 | Total Sequences | 20,979,851(100%) | 20,736,932(98.84%) |
-| Sequence length | 30-150 bp | 36-150 bp |
+| Sequence length Distribution| 30-150 bp range, majority at 150 bp | 36-150 bp range, majority at 150 bp |
 | %GC | 41% | 41% |
+| Sequence Duplication Levels | ⚠️ Warning (66.96% remaining if deduplicated) | ⚠️ Warning (67% remaining if deduplicated) |
+| Per base sequence content | ⚠️ Warning | ⚠️ Warning |
+| Adapter Content | ✅ Pass (no contamination) | ✅ Pass (no contamination) |
 | Poor quality sequences | 0 | 0 |
 
 **Changes after trimming:**
@@ -168,6 +171,14 @@ fastqc \
 
 Results for R2 are consistent with R1, showing the same warnings 
 and similar quality metrics.
+
+The minimal changes observed after trimming are expected, as the raw 
+data filename (`chr3_clean_nanopore.fq.gz`, `chr3_illumina_R1.fastq.gz`) 
+suggests the data may have already undergone preprocessing by the course 
+instructors, which is consistent with the student manual noting that 
+"trimmed reads are provided for some projects". This is further supported 
+by the absence of adapter contamination and high base quality scores 
+observed in the pre-trimming FastQC report.
 
 The trimmed reads are ready for use in downstream analyses (Pilon 
 assembly polishing).
