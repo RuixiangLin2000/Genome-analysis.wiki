@@ -91,10 +91,14 @@ fastqc \
 
 ### Interpretation
 Overall data quality is high. Warnings observed in:
-- **Per base sequence content**: common in Illumina data, not a concern
-- **Sequence Length Distribution**: reads range from 30-150 bp, normal for 
-this library type
-- **Sequence Duplication Levels**: expected in genome sequencing, not a concern
+- **Per base sequence content**: The first ~9 bases show slight
+fluctuation in A/T/C/G proportions, which then stabilize for the rest 
+of the read. 
+- **Sequence Length Distribution**: The vast majority of reads 
+(~18 million) are 150 bp, with only a very small fraction being shorter 
+(30-150 bp range).
+- **Sequence Duplication Levels**: ~47% of sequences appear 
+only once, with 66.96% of sequences remaining if deduplicated.
 
 No adapter contamination detected. GC content (41%) is consistent with 
 the reported genome GC content in the original paper (41.86%).
