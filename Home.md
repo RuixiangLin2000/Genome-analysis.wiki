@@ -162,7 +162,7 @@ assembly polishing).
 ### Tools
 Flye v2.9.6
 
-### Reason
+### Rationale
 Flye was chosen for de novo assembly of Nanopore long reads, as it is specifically designed for long-read sequencing data and can handle large ukaryotic genomes efficiently.
 
 ### Input
