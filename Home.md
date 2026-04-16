@@ -130,7 +130,7 @@ flye \
 | `--out-dir` | `flye_chr3/` | Output directory for assembly results |
 | `--threads` | 2 | Number of CPU threads |
 
-### Execution：
+### Execution
 Submitted as UPPMAX batch job (Job ID: 4917626)
 - Cores: 2
 - Time allocated: 48 hours
