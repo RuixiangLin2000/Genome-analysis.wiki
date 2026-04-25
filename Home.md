@@ -184,16 +184,21 @@ The trimmed reads are ready for use in downstream analyses (Pilon
 assembly polishing).
 
 
-## Genome assembly
-### Tools
+## Genome Assembly
+
+### Tool
 Flye v2.9.6
 
 ### Rationale
-Flye was chosen for de novo assembly of Nanopore long reads, as it is specifically designed for long-read sequencing data and can handle large ukaryotic genomes efficiently.
+Flye was chosen for de novo assembly of Nanopore long reads, as it is
+specifically designed for long-read sequencing data and can handle large
+eukaryotic genomes efficiently.
 
 ### Input
 - Nanopore long reads: `chr3_clean_nanopore.fq.gz`
-
+  - Total read length: 10,024,814,876 bp
+  - Reads N50/N90: 27,021 / 7,196 bp
+  - Minimum overlap set to: 7,000 bp
 
 ### Command
 ```bash
@@ -202,25 +207,32 @@ flye \
   --out-dir /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3 \
   --threads 2
 ```
+
 ### Parameters
 | Parameter | Value | Description |
 |-----------|-------|-------------|
 | `--nano-raw` | `chr3_clean_nanopore.fq.gz` | Input Nanopore reads (raw, not corrected) |
 | `--out-dir` | `flye_chr3/` | Output directory for assembly results |
-| `--threads` | 2 | Number of CPU threads |
-
-### Execution
-Submitted as UPPMAX batch job (Job ID: )
-- Cores: 2
-- Time allocated: 48 hours
-- Submitted from: `/home/ruixi/Genome-analysis/code/flye_assembly.sh`
-
-### Expected output
-
+| `--threads` | 2 | Number of CPU threads (maximum allowed on UPPMAX) |
 
 ### Results
-*To be updated after job completion.*
+| Metric | Value |
+|--------|-------|
+| Total length | 1,782,011 bp (1.78 Mb) |
+| Number of contigs | 1 |
+| N50 | 1,782,011 bp |
+| Largest contig | 1,782,011 bp |
+| Mean coverage | 598x |
 
+### Interpretation
+The assembly resulted in a single contig of 1.78 Mb with an N50 equal 
+to the total length, indicating excellent assembly continuity. The high 
+mean coverage of 598x confirms sufficient sequencing depth. The single 
+contig assembly suggests that chromosome 3 was assembled into one 
+continuous sequence, which is an ideal outcome for downstream analyses.
+
+The assembly will next be polished using Illumina short reads with Pilon
+to correct any remaining errors introduced by Nanopore sequencing.
 ## Extra analyses (optional, for higher grade)
 - Scaffold assembly with Hi-C data (Yahs) 
 - Gene enrichment analysis for DEGs (rrvgo)
