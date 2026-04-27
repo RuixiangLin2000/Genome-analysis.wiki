@@ -233,6 +233,85 @@ continuous sequence, which is an ideal outcome for downstream analyses.
 
 The assembly will next be polished using Illumina short reads with Pilon
 to correct any remaining errors introduced by Nanopore sequencing.
+
+## Assembly Evaluation
+
+### Tools
+QUAST v5.3.0 and BUSCO v5.8.2
+
+### Rationale
+Assembly quality was evaluated using two complementary tools:
+- **QUAST** assesses structural assembly statistics (contig number, 
+  length, N50, GC content)
+- **BUSCO** assesses gene space completeness by searching for 
+  conserved single-copy orthologs
+
+Both tools were run on the polished assembly (pilon_polished.fasta) 
+and QUAST was also run on the pre-polish assembly for comparison.
+
+### Commands
+```bash
+# QUAST - comparing pre and post polish assemblies
+quast.py \
+  /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3/assembly.fasta \
+  /home/ruixi/Genome-analysis/analyses/03_polishing/pilon_output/pilon_polished.fasta \
+  -o /home/ruixi/Genome-analysis/analyses/04_evaluation/quast_output
+
+# BUSCO - evaluating gene space completeness
+busco \
+  -i /home/ruixi/Genome-analysis/analyses/03_polishing/pilon_output/pilon_polished.fasta \
+  -o busco_output \
+  --out_path /home/ruixi/Genome-analysis/analyses/04_evaluation/ \
+  -l viridiplantae_odb10 \
+  -m genome \
+  -c 2
+```
+
+### QUAST Results
+
+| Metric | Pre-polish (Flye) | Post-polish (Pilon) |
+|--------|-------------------|---------------------|
+| # contigs | 1 | 1 |
+| Total length | 1,782,011 bp | 1,785,522 bp |
+| Largest contig | 1,782,011 bp | 1,785,522 bp |
+| GC (%) | 42.31% | 42.13% |
+| N50 | 1,782,011 bp | 1,785,522 bp |
+| N's per 100 kbp | 0.00 | 0.00 |
+
+**Interpretation:**
+Pilon polishing increased the total assembly length by 3,511 bp, 
+suggesting that Pilon corrected sequencing errors and filled small 
+gaps introduced by Nanopore sequencing. The GC content decreased 
+slightly from 42.31% to 42.13%, moving closer to the reported genome 
+GC content of 41.86% in the original paper. No unknown bases (N's) 
+were present in either assembly, indicating high assembly continuity. 
+The assembly consists of a single contig covering the entire 
+chromosome 3 region.
+
+### BUSCO Results
+
+| Metric | Value |
+|--------|-------|
+| Complete (C) | 1.6% (7/425) |
+| Single-copy (S) | 1.4% (6/425) |
+| Duplicated (D) | 0.2% (1/425) |
+| Fragmented (F) | 0.0% (0/425) |
+| Missing (M) | 98.4% (418/425) |
+| Database | viridiplantae_odb10 |
+| Total BUSCO groups | 425 |
+
+**Interpretation:**
+The low BUSCO completeness score (1.6%) is expected and does not 
+indicate poor assembly quality. This is because we only assembled 
+chromosome 3, which represents approximately 1/14 of the complete 
+genome. The viridiplantae_odb10 database contains 425 conserved 
+genes distributed across the entire genome, so only a small fraction 
+of these genes are expected to be present on chromosome 3. The 
+original paper reported a BUSCO score of ~97% for the complete genome 
+assembly, which confirms that the full genome is of high quality. Our 
+chromosome 3 assembly shows no fragmented BUSCOs, suggesting that 
+the genes present are fully assembled.
+
 ## Extra analyses (optional, for higher grade)
 - Scaffold assembly with Hi-C data (Yahs) 
 - Gene enrichment analysis for DEGs (rrvgo)
