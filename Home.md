@@ -312,6 +312,137 @@ assembly, which confirms that the full genome is of high quality. Our
 chromosome 3 assembly shows no fragmented BUSCOs, suggesting that 
 the genes present are fully assembled.
 
+## Assembly Polishing
+
+### Tools
+BWA v0.7.19 and Pilon v1.24
+
+### Rationale
+Nanopore sequencing has a higher error rate compared to Illumina 
+sequencing, particularly in homopolymer regions. Pilon was used to 
+correct remaining errors in the Flye assembly using high-accuracy 
+Illumina short reads. BWA was first used to map the trimmed Illumina 
+reads to the assembly, generating a BAM file required by Pilon.
+
+### Commands
+
+```bash
+# Step 1: Index the assembly and map Illumina reads with BWA
+bwa index /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3/assembly.fasta
+
+bwa mem -t 2 \
+  /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3/assembly.fasta \
+  /home/ruixi/Genome-analysis/analyses/01_QC/trimmed/chr3_illumina_R1_trimmed.fastq.gz \
+  /home/ruixi/Genome-analysis/analyses/01_QC/trimmed/chr3_illumina_R2_trimmed.fastq.gz \
+  | samtools sort -@ 2 -o /home/ruixi/Genome-analysis/analyses/03_polishing/illumina_mapped.bam
+
+samtools index /home/ruixi/Genome-analysis/analyses/03_polishing/illumina_mapped.bam
+
+# Step 2: Polish assembly with Pilon
+java -Xmx96G -jar $EBROOTPILON/pilon.jar \
+  --genome /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3/assembly.fasta \
+  --frags /home/ruixi/Genome-analysis/analyses/03_polishing/illumina_mapped.bam \
+  --output pilon_polished \
+  --outdir /home/ruixi/Genome-analysis/analyses/03_polishing/pilon_output \
+  --threads 2
+```
+
+### Parameters
+| Parameter | Value | Rationale |
+|-----------|-------|-----------|
+| `bwa mem -t` | 2 | Number of threads |
+| `samtools sort -@` | 2 | Number of threads for sorting |
+| `java -Xmx96G` | 96G | Maximum memory allocated to Pilon |
+| `--frags` | `illumina_mapped.bam` | Paired-end Illumina reads mapped to assembly |
+| `--threads` | 2 | Maximum allowed cores on UPPMAX |
+
+### Results
+| Metric | Pre-polish | Post-polish |
+|--------|------------|-------------|
+| Total length | 1,782,011 bp | 1,785,522 bp |
+| # contigs | 1 | 1 |
+| Mean coverage | 598x (Nanopore) | 472x (Illumina) |
+
+### Interpretation
+Pilon increased the total assembly length by 3,511 bp, correcting 
+sequencing errors and filling small gaps introduced by Nanopore 
+sequencing. The mean Illumina coverage of 472x confirms sufficient 
+read depth for accurate polishing. One TandemRepeat region 
+(contig_2:1776415-1776914) could not be resolved (NoSolution), 
+which is a common occurrence in repetitive genomic regions.
+
+## Repeat Masking
+
+### Tools
+RepeatModeler v2.0.7 and RepeatMasker v4.2.1
+
+### Rationale
+Repeat masking is required before structural annotation with BRAKER3, 
+as unmasked repeats can be incorrectly predicted as genes. RepeatModeler 
+was first used to build a de novo repeat library specific to the 
+N. japonicum chromosome 3 assembly. RepeatMasker then used this 
+custom library to softmask the assembly (converting repeat regions 
+to lowercase letters).
+
+### Commands
+
+```bash
+# Step 1: Build database and run RepeatModeler
+BuildDatabase \
+  -name chr3_db \
+  /home/ruixi/Genome-analysis/analyses/03_polishing/pilon_output/pilon_polished.fasta
+
+RepeatModeler \
+  -database chr3_db \
+  -threads 2
+
+# Step 2: Run RepeatMasker with custom library
+RepeatMasker \
+  -pa 2 \
+  -lib /home/ruixi/Genome-analysis/analyses/05_masking/chr3_db-families.fa \
+  -dir /home/ruixi/Genome-analysis/analyses/05_masking \
+  -xsmall \
+  /home/ruixi/Genome-analysis/analyses/03_polishing/pilon_output/pilon_polished.fasta
+```
+
+### Parameters
+| Parameter | Value | Rationale |
+|-----------|-------|-----------|
+| `-threads` | 2 | Number of threads for RepeatModeler |
+| `-pa` | 2 | Number of parallel jobs for RepeatMasker |
+| `-lib` | `chr3_db-families.fa` | Custom repeat library from RepeatModeler |
+| `-xsmall` | - | Softmasking: converts repeats to lowercase instead of N's, required by BRAKER3 |
+
+### Results
+
+**RepeatModeler:**
+- 10 repeat families identified
+
+**RepeatMasker:**
+| Metric | Value |
+|--------|-------|
+| Total length | 1,785,522 bp |
+| Bases masked | 189,269 bp (10.60%) |
+| LTR elements (Gypsy/DIRS1) | 8 elements (1.24%) |
+| Unclassified repeats | 181 elements (8.32%) |
+| Simple repeats | 392 elements (1.04%) |
+
+### Interpretation
+10.60% of the chromosome 3 assembly was softmasked. The dominant 
+repeat type is Gypsy/DIRS1 LTR retrotransposons (1.24%), consistent 
+with the original paper which reported LTR elements as the major 
+transposable element component. The high proportion of unclassified 
+repeats (8.32%) is likely due to the limited size of the custom repeat 
+library (only 10 families), which was built from chromosome 3 alone 
+rather than the complete genome. The original paper reported a total 
+repeat proportion of 34.74% for the complete genome, with LTR elements 
+being the predominant component (32.34%). The lower masking percentage 
+observed here (10.60%) may reflect the incomplete repeat library 
+derived from a single chromosome.
+
+The softmasked assembly (pilon_polished.fasta.masked) is ready for 
+use in structural annotation with BRAKER3.
+
 ## Extra analyses (optional, for higher grade)
 - Scaffold assembly with Hi-C data (Yahs) 
 - Gene enrichment analysis for DEGs (rrvgo)
