@@ -225,14 +225,10 @@ flye \
 | Mean coverage | 598x |
 
 ### Interpretation
-The assembly resulted in a single contig of 1.78 Mb with an N50 equal 
-to the total length, indicating excellent assembly continuity. The high 
-mean coverage of 598x confirms sufficient sequencing depth. The single 
-contig assembly suggests that chromosome 3 was assembled into one 
-continuous sequence, which is an ideal outcome for downstream analyses.
+Flye initially generated 87 contigs during the contigger stage, but the final assembly contains only 1 fragment (1,782,011 bp). 86 contigs were filtered out due to low quality or being identified as redundant sequences.
+The final assembly size of 1.78 Mb is smaller than expected for chromosome 3. Based on the complete genome size of 191 Mb across 14 chromosomes, chromosome 3 would be expected to be approximately 14 Mb. Using the total read length (10,024,814,876 bp) divided by the mean coverage (598x) gives an estimated genome size of ~16.7 Mb, further suggesting that the assembly may be incomplete.
+Only 92.7% of reads aligned to the repeat graph (8,392,594,826 / 9,049,125,522), meaning approximately 7.3% of sequencing data was not incorporated into the final assembly.
 
-The assembly will next be polished using Illumina short reads with Pilon
-to correct any remaining errors introduced by Nanopore sequencing.
 
 ## Assembly Evaluation
 
