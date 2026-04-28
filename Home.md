@@ -226,7 +226,9 @@ flye \
 
 ### Interpretation
 Flye initially generated 87 contigs during the contigger stage, but the final assembly contains only 1 fragment (1,782,011 bp). 86 contigs were filtered out due to low quality or being identified as redundant sequences.
+
 The final assembly size of 1.78 Mb is smaller than expected for chromosome 3. Based on the complete genome size of 191 Mb across 14 chromosomes, chromosome 3 would be expected to be approximately 14 Mb. Using the total read length (10,024,814,876 bp) divided by the mean coverage (598x) gives an estimated genome size of ~16.7 Mb, further suggesting that the assembly may be incomplete.
+
 Only 92.7% of reads aligned to the repeat graph (8,392,594,826 / 9,049,125,522), meaning approximately 7.3% of sequencing data was not incorporated into the final assembly.
 
 
@@ -297,7 +299,8 @@ chromosome 3 region.
 | Total BUSCO groups | 425 |
 
 **Interpretation:**
-I got a completeness score of only 1.6%. I think this is because we are only working with chromosome 3 instead of the complete genome, so most BUSCO genes are missing. Is this interpretation correct?
+I got a completeness score of only 1.6%. I think this is because we are only working with chromosome 3 instead of the complete genome, so most BUSCO genes are missing. 
+Is this interpretation correct?
 
 ## Assembly Polishing
 
@@ -415,7 +418,9 @@ RepeatMasker \
 | Simple repeats | 392 elements (1.04%) |
 
 ### Interpretation
-I ran RepeatModeler first to build a custom repeat library from chromosome 3, but it only identified 10 repeat families and masked 10.60% of the assembly. I also tried RepeatMasker with the built-in viridiplantae database, but that only masked 1.08%. The original paper reports a repeat proportion of 34.74% for the complete genome. Is it expected to have such a low masking percentage when working with only one chromosome, or should I use a different approach?
+I ran RepeatModeler first to build a custom repeat library from chromosome 3, but it only identified 10 repeat families and masked 10.60% of the assembly. 
+I also tried RepeatMasker with the built-in viridiplantae database, but that only masked 1.08%. The original paper reports a repeat proportion of 34.74% for the complete genome. 
+Is it expected to have such a low masking percentage when working with only one chromosome, or should I use a different approach?
 
 ## Extra analyses (optional, for higher grade)
 - Scaffold assembly with Hi-C data (Yahs) 
