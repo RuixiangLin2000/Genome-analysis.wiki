@@ -301,16 +301,7 @@ chromosome 3 region.
 | Total BUSCO groups | 425 |
 
 **Interpretation:**
-The low BUSCO completeness score (1.6%) is expected and does not 
-indicate poor assembly quality. This is because we only assembled 
-chromosome 3, which represents approximately 1/14 of the complete 
-genome. The viridiplantae_odb10 database contains 425 conserved 
-genes distributed across the entire genome, so only a small fraction 
-of these genes are expected to be present on chromosome 3. The 
-original paper reported a BUSCO score of ~97% for the complete genome 
-assembly, which confirms that the full genome is of high quality. Our 
-chromosome 3 assembly shows no fragmented BUSCOs, suggesting that 
-the genes present are fully assembled.
+I got a completeness score of only 1.6%. I think this is because we are only working with chromosome 3 instead of the complete genome, so most BUSCO genes are missing. Is this interpretation correct?
 
 ## Assembly Polishing
 
