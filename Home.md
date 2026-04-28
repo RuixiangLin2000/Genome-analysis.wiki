@@ -224,6 +224,16 @@ flye \
 | Largest contig | 1,782,011 bp |
 | Mean coverage | 598x |
 
+draft_assembly
+| Metric | Value |
+|--------|-------|
+| Number of contigs | 53 |
+| Total length | 21,625,479 bp (21.6 Mb) |
+| Minimum contig length | 42,477 bp |
+| Average contig length | 408,028 bp |
+| Largest contig | 8,295,361 bp (8.3 Mb) |
+| N50 | 3,893,724 bp (3.9 Mb) |
+
 ### Interpretation
 Flye initially generated 87 contigs during the contigger stage, but the final assembly contains only 1 fragment (1,782,011 bp). 86 contigs were filtered out due to low quality or being identified as redundant sequences.
 
