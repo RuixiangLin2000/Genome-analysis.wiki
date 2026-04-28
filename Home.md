@@ -218,7 +218,7 @@ flye \
 ### Results
 | Metric | Value |
 |--------|-------|
-| Total length | 1,782,011 bp (1.78 Mb) |
+| Total length | 1,782,011 bp (1.78 Mb)  Is this the expected size for chromosome 3? The complete genome in the paper is 191 Mb across 14 chromosomes, so I was expecting chromosome 3 to be around 14 Mb.|
 | Number of contigs | 1 |
 | N50 | 1,782,011 bp |
 | Largest contig | 1,782,011 bp |
