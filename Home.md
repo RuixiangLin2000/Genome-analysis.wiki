@@ -419,20 +419,7 @@ RepeatMasker \
 | Simple repeats | 392 elements (1.04%) |
 
 ### Interpretation
-10.60% of the chromosome 3 assembly was softmasked. The dominant 
-repeat type is Gypsy/DIRS1 LTR retrotransposons (1.24%), consistent 
-with the original paper which reported LTR elements as the major 
-transposable element component. The high proportion of unclassified 
-repeats (8.32%) is likely due to the limited size of the custom repeat 
-library (only 10 families), which was built from chromosome 3 alone 
-rather than the complete genome. The original paper reported a total 
-repeat proportion of 34.74% for the complete genome, with LTR elements 
-being the predominant component (32.34%). The lower masking percentage 
-observed here (10.60%) may reflect the incomplete repeat library 
-derived from a single chromosome.
-
-The softmasked assembly (pilon_polished.fasta.masked) is ready for 
-use in structural annotation with BRAKER3.
+I ran RepeatModeler first to build a custom repeat library from chromosome 3, but it only identified 10 repeat families and masked 10.60% of the assembly. I also tried RepeatMasker with the built-in viridiplantae database, but that only masked 1.08%. The original paper reports a repeat proportion of 34.74% for the complete genome. Is it expected to have such a low masking percentage when working with only one chromosome, or should I use a different approach?
 
 ## Extra analyses (optional, for higher grade)
 - Scaffold assembly with Hi-C data (Yahs) 
