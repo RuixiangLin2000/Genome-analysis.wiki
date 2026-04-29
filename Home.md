@@ -433,27 +433,29 @@ as unmasked repeats can be incorrectly predicted as genes. RepeatModeler
 was first used to build a de novo repeat library specific to the 
 N. japonicum chromosome 3 assembly. RepeatMasker then used this 
 custom library to softmask the assembly (converting repeat regions 
-to lowercase letters).
+to lowercase letters), which is required by BRAKER3.
 
 ### Commands
 
 ```bash
 # Step 1: Build database and run RepeatModeler
+cd /home/ruixi/Genome-analysis/analyses/05_masking_v2
+
 BuildDatabase \
-  -name chr3_db \
-  /home/ruixi/Genome-analysis/analyses/03_polishing/pilon_output/pilon_polished.fasta
+  -name chr3_db_v2 \
+  /home/ruixi/Genome-analysis/analyses/03_polishing_v2/pilon_output/pilon_polished.fasta
 
 RepeatModeler \
-  -database chr3_db \
+  -database chr3_db_v2 \
   -threads 2
 
 # Step 2: Run RepeatMasker with custom library
 RepeatMasker \
   -pa 2 \
-  -lib /home/ruixi/Genome-analysis/analyses/05_masking/chr3_db-families.fa \
-  -dir /home/ruixi/Genome-analysis/analyses/05_masking \
+  -lib /home/ruixi/Genome-analysis/analyses/05_masking_v2/chr3_db_v2-families.fa \
+  -dir /home/ruixi/Genome-analysis/analyses/05_masking_v2 \
   -xsmall \
-  /home/ruixi/Genome-analysis/analyses/03_polishing/pilon_output/pilon_polished.fasta
+  /home/ruixi/Genome-analysis/analyses/03_polishing_v2/pilon_output/pilon_polished.fasta
 ```
 
 ### Parameters
@@ -461,27 +463,42 @@ RepeatMasker \
 |-----------|-------|-----------|
 | `-threads` | 2 | Number of threads for RepeatModeler |
 | `-pa` | 2 | Number of parallel jobs for RepeatMasker |
-| `-lib` | `chr3_db-families.fa` | Custom repeat library from RepeatModeler |
-| `-xsmall` | - | Softmasking: converts repeats to lowercase instead of N's, required by BRAKER3 |
+| `-lib` | `chr3_db_v2-families.fa` | Custom repeat library from RepeatModeler |
+| `-xsmall` | - | Softmasking: converts repeats to lowercase, required by BRAKER3 |
 
 ### Results
 
 **RepeatModeler:**
-- 10 repeat families identified
+- 105 repeat families identified
 
 **RepeatMasker:**
 | Metric | Value |
 |--------|-------|
-| Total length | 1,785,522 bp |
-| Bases masked | 189,269 bp (10.60%) |
-| LTR elements (Gypsy/DIRS1) | 8 elements (1.24%) |
-| Unclassified repeats | 181 elements (8.32%) |
-| Simple repeats | 392 elements (1.04%) |
+| Total length | 12,434,559 bp |
+| Bases masked | 1,999,966 bp (16.08%) |
+| LTR elements (Gypsy/DIRS1) | 203 elements (2.52%) |
+| LTR elements (Ty1/Copia) | 48 elements (0.54%) |
+| DNA transposons | 61 elements (0.41%) |
+| Unclassified repeats | 4,080 elements (11.65%) |
+| Simple repeats | 2,474 elements (0.97%) |
 
 ### Interpretation
-I ran RepeatModeler first to build a custom repeat library from chromosome 3, but it only identified 10 repeat families and masked 10.60% of the assembly. 
-I also tried RepeatMasker with the built-in viridiplantae database, but that only masked 1.08%. The original paper reports a repeat proportion of 34.74% for the complete genome. 
-Is it expected to have such a low masking percentage when working with only one chromosome, or should I use a different approach?
+16.08% of the chromosome 3 assembly was softmasked. The dominant 
+repeat types are Gypsy/DIRS1 LTR retrotransposons (2.52%) and 
+Ty1/Copia LTR retrotransposons (0.54%), consistent with the original 
+paper which reported LTR elements as the major transposable element 
+component (32.34% of complete genome). DNA transposons were also 
+detected (0.41%), which were absent in the first assembly analysis.
+
+The masking percentage (16.08%) is lower than the reported 34.74% 
+for the complete genome, likely because the custom repeat library was 
+built from chromosome 3 alone rather than the complete genome, 
+resulting in an incomplete repeat database. The high proportion of 
+unclassified repeats (11.65%) also suggests that many repeat elements 
+could not be classified with the available library.
+
+The softmasked assembly (pilon_polished.fasta.masked) is ready for 
+use in structural annotation with BRAKER3.
 
 ## Extra analyses (optional, for higher grade)
 - Scaffold assembly with Hi-C data (Yahs) 
