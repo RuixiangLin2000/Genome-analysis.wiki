@@ -204,7 +204,8 @@ eukaryotic genomes efficiently.
 ```bash
 flye \
   --nano-raw /home/ruixi/Genome-analysis/raw_data/genomics_chr3/chr3_clean_nanopore.fq.gz \
-  --out-dir /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3 \
+  --out-dir /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3_v2 \
+  --genome-size 16m \
   --threads 2
 ```
 
@@ -212,17 +213,20 @@ flye \
 | Parameter | Value | Description |
 |-----------|-------|-------------|
 | `--nano-raw` | `chr3_clean_nanopore.fq.gz` | Input Nanopore reads (raw, not corrected) |
-| `--out-dir` | `flye_chr3/` | Output directory for assembly results |
+| `--out-dir` | `flye_chr3_v2/` | Output directory for assembly results |
+| `--genome-size` | `16m` | Expected genome size, based on complete genome size (191 Mb) divided by 14 chromosomes |
 | `--threads` | 2 | Number of CPU threads (maximum allowed on UPPMAX) |
 
 ### Results
 | Metric | Value |
 |--------|-------|
-| Total length | 1,782,011 bp (1.78 Mb)  Is this the expected size for chromosome 3? The complete genome in the paper is 191 Mb across 14 chromosomes, so I was expecting chromosome 3 to be around 14 Mb.|
-| Number of contigs | 1 |
-| N50 | 1,782,011 bp |
-| Largest contig | 1,782,011 bp |
-| Mean coverage | 598x |
+| Total length | 12,410,309 bp (12.4 Mb) |
+| Number of contigs | 16 |
+| Largest contig | 5,054,216 bp (5.1 Mb) |
+| N50 | 2,402,726 bp (2.4 Mb) |
+| N90 | 854,722 bp |
+| L50 | 2 |
+| Mean coverage | 598x 
 
 draft_assembly
 | Metric | Value |
@@ -234,7 +238,7 @@ draft_assembly
 | Largest contig | 8,295,361 bp (8.3 Mb) |
 | N50 | 3,893,724 bp (3.9 Mb) |
 
-### Interpretation
+### Results of the first attempts
 Flye initially generated 87 contigs during the contigger stage, but the final assembly contains only 1 fragment (1,782,011 bp). 86 contigs were filtered out due to low quality or being identified as redundant sequences.
 
 The final assembly size of 1.78 Mb is smaller than expected for chromosome 3. Based on the complete genome size of 191 Mb across 14 chromosomes, chromosome 3 would be expected to be approximately 14 Mb. Using the total read length (10,024,814,876 bp) divided by the mean coverage (598x) gives an estimated genome size of ~16.7 Mb, further suggesting that the assembly may be incomplete.
@@ -248,6 +252,34 @@ automatically estimated the genome size and filtered out contigs
 it considered less important, resulting in only 1 contig. The 
 assembly was re-run with `--genome-size 16m` to obtain a more 
 complete assembly of chromosome 3.
+
+### Interpretation
+The assembly resulted in 16 contigs with a total length of 12.4 Mb and 
+an N50 of 2.4 Mb. The L50 of 2 indicates that only 2 contigs are needed 
+to cover 50% of the assembly, suggesting good assembly continuity. The 
+`--genome-size 16m` parameter was essential to prevent Flye from 
+overcollapsing the assembly during the internal polishing stage. Without 
+this parameter, Flye filtered out most contigs and produced only 1 contig 
+of 1.78 Mb (see Troubleshooting section below).
+
+### Troubleshooting
+The first assembly run without `--genome-size` resulted in only 1 contig 
+of 1.78 Mb due to overcollapse during Flye's internal polishing stage. 
+This was identified by examining the draft assembly using SeqKit:
+
+```bash
+seqkit stats -N 50 /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3/00-assembly/draft_assembly.fasta
+```
+
+| Metric | Draft assembly | Final assembly (no --genome-size) |
+|--------|---------------|----------------------------------|
+| Number of contigs | 53 | 1 |
+| Total length | 21.6 Mb | 1.78 Mb |
+| N50 | 3.9 Mb | 1.78 Mb |
+
+After discussion with the course instructor, the assembly was re-run 
+with `--genome-size 16m`, resulting in a more complete assembly of 
+16 contigs and 12.4 Mb.
 
 ## Assembly Evaluation
 
@@ -268,14 +300,14 @@ and QUAST was also run on the pre-polish assembly for comparison.
 ```bash
 # QUAST - comparing pre and post polish assemblies
 quast.py \
-  /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3/assembly.fasta \
-  /home/ruixi/Genome-analysis/analyses/03_polishing/pilon_output/pilon_polished.fasta \
-  -o /home/ruixi/Genome-analysis/analyses/04_evaluation/quast_output
+  /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3_v2/assembly.fasta \
+  /home/ruixi/Genome-analysis/analyses/03_polishing_v2/pilon_output/pilon_polished.fasta \
+  -o /home/ruixi/Genome-analysis/analyses/04_evaluation/quast_output_v2
 
 # BUSCO - evaluating gene space completeness
 busco \
-  -i /home/ruixi/Genome-analysis/analyses/03_polishing/pilon_output/pilon_polished.fasta \
-  -o busco_output \
+  -i /home/ruixi/Genome-analysis/analyses/03_polishing_v2/pilon_output/pilon_polished.fasta \
+  -o busco_output_v2 \
   --out_path /home/ruixi/Genome-analysis/analyses/04_evaluation/ \
   -l viridiplantae_odb10 \
   -m genome \
@@ -284,40 +316,50 @@ busco \
 
 ### QUAST Results
 
-| Metric | Pre-polish (Flye) | Post-polish (Pilon) |
-|--------|-------------------|---------------------|
-| # contigs | 1 | 1 |
-| Total length | 1,782,011 bp | 1,785,522 bp |
-| Largest contig | 1,782,011 bp | 1,785,522 bp |
-| GC (%) | 42.31% | 42.13% |
-| N50 | 1,782,011 bp | 1,785,522 bp |
+| Metric | Pre-polish (Flye v2) | Post-polish (Pilon) |
+|--------|---------------------|---------------------|
+| # contigs | 16 | 16 |
+| Total length | 12,410,309 bp (12.4 Mb) | 12,434,559 bp (12.4 Mb) |
+| Largest contig | 5,054,216 bp | 5,065,457 bp |
+| GC (%) | 41.79% | 41.65% |
+| N50 | 2,402,726 bp | 2,407,163 bp |
+| N90 | 854,722 bp | 857,423 bp |
+| L50 | 2 | 2 |
 | N's per 100 kbp | 0.00 | 0.00 |
 
 **Interpretation:**
-Pilon polishing increased the total assembly length by 3,511 bp, 
-suggesting that Pilon corrected sequencing errors and filled small 
-gaps introduced by Nanopore sequencing. The GC content decreased 
-slightly from 42.31% to 42.13%, moving closer to the reported genome 
-GC content of 41.86% in the original paper. No unknown bases (N's) 
-were present in either assembly, indicating high assembly continuity. 
-The assembly consists of a single contig covering the entire 
-chromosome 3 region.
+Pilon polishing increased the total assembly length by 24,250 bp, 
+correcting sequencing errors introduced by Nanopore sequencing. GC 
+content decreased slightly from 41.79% to 41.65%, moving closer to 
+the reported genome GC content of 41.86% in the original paper. No 
+unknown bases (N's) were present in either assembly, indicating high 
+assembly quality. The L50 of 2 indicates that only 2 contigs are 
+needed to cover 50% of the total assembly length.
 
 ### BUSCO Results
 
 | Metric | Value |
 |--------|-------|
-| Complete (C) | 1.6% (7/425) |
-| Single-copy (S) | 1.4% (6/425) |
-| Duplicated (D) | 0.2% (1/425) |
-| Fragmented (F) | 0.0% (0/425) |
-| Missing (M) | 98.4% (418/425) |
+| Complete (C) | 8.7% (37/425) |
+| Single-copy (S) | 7.3% (31/425) |
+| Duplicated (D) | 1.4% (6/425) |
+| Fragmented (F) | 0.5% (2/425) |
+| Missing (M) | 90.8% (386/425) |
 | Database | viridiplantae_odb10 |
 | Total BUSCO groups | 425 |
 
 **Interpretation:**
-I got a completeness score of only 1.6%. I think this is because we are only working with chromosome 3 instead of the complete genome, so most BUSCO genes are missing. 
-Is this interpretation correct?
+The BUSCO completeness score of 8.7% is expected given that we only 
+assembled chromosome 3, which represents approximately 6.5% of the 
+complete genome (12.4 Mb / 191 Mb). The viridiplantae_odb10 database 
+contains 425 conserved genes distributed across the entire genome, so 
+only a small fraction are expected on chromosome 3. The original paper 
+reported a BUSCO score of ~97% for the complete genome assembly. 
+Compared to the first assembly (1.6%, 7/425), the new assembly shows 
+a significant improvement (8.7%, 37/425), confirming that the 
+`--genome-size` parameter was essential for obtaining a more complete 
+assembly. No fragmented BUSCOs were found, suggesting that the genes 
+present are fully assembled.
 
 ## Assembly Polishing
 
@@ -335,22 +377,22 @@ reads to the assembly, generating a BAM file required by Pilon.
 
 ```bash
 # Step 1: Index the assembly and map Illumina reads with BWA
-bwa index /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3/assembly.fasta
+bwa index /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3_v2/assembly.fasta
 
 bwa mem -t 2 \
-  /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3/assembly.fasta \
+  /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3_v2/assembly.fasta \
   /home/ruixi/Genome-analysis/analyses/01_QC/trimmed/chr3_illumina_R1_trimmed.fastq.gz \
   /home/ruixi/Genome-analysis/analyses/01_QC/trimmed/chr3_illumina_R2_trimmed.fastq.gz \
-  | samtools sort -@ 2 -o /home/ruixi/Genome-analysis/analyses/03_polishing/illumina_mapped.bam
+  | samtools sort -@ 2 -o /home/ruixi/Genome-analysis/analyses/03_polishing_v2/illumina_mapped.bam
 
-samtools index /home/ruixi/Genome-analysis/analyses/03_polishing/illumina_mapped.bam
+samtools index /home/ruixi/Genome-analysis/analyses/03_polishing_v2/illumina_mapped.bam
 
 # Step 2: Polish assembly with Pilon
 java -Xmx96G -jar $EBROOTPILON/pilon.jar \
-  --genome /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3/assembly.fasta \
-  --frags /home/ruixi/Genome-analysis/analyses/03_polishing/illumina_mapped.bam \
+  --genome /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3_v2/assembly.fasta \
+  --frags /home/ruixi/Genome-analysis/analyses/03_polishing_v2/illumina_mapped.bam \
   --output pilon_polished \
-  --outdir /home/ruixi/Genome-analysis/analyses/03_polishing/pilon_output \
+  --outdir /home/ruixi/Genome-analysis/analyses/03_polishing_v2/pilon_output \
   --threads 2
 ```
 
@@ -366,17 +408,19 @@ java -Xmx96G -jar $EBROOTPILON/pilon.jar \
 ### Results
 | Metric | Pre-polish | Post-polish |
 |--------|------------|-------------|
-| Total length | 1,782,011 bp | 1,785,522 bp |
-| # contigs | 1 | 1 |
-| Mean coverage | 598x (Nanopore) | 472x (Illumina) |
+| Total length | 12,410,309 bp | 12,434,559 bp |
+| # contigs | 16 | 16 |
+| N50 | 2,402,726 bp | 2,407,163 bp |
+| GC (%) | 41.79% | 41.65% |
+| N's per 100 kbp | 0.00 | 0.00 |
 
 ### Interpretation
-Pilon increased the total assembly length by 3,511 bp, correcting 
-sequencing errors and filling small gaps introduced by Nanopore 
-sequencing. The mean Illumina coverage of 472x confirms sufficient 
-read depth for accurate polishing. One TandemRepeat region 
-(contig_2:1776415-1776914) could not be resolved (NoSolution), 
-which is a common occurrence in repetitive genomic regions.
+Pilon increased the total assembly length by 24,250 bp, correcting 
+sequencing errors introduced by Nanopore sequencing. The number of 
+contigs remained the same (16), and N50 slightly improved. GC content 
+moved closer to the reported genome GC content of 41.86% in the 
+original paper. The minimal changes observed are expected, as the 
+Flye assembly was already of high quality.
 
 ## Repeat Masking
 
