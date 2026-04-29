@@ -238,20 +238,7 @@ draft_assembly
 | Largest contig | 8,295,361 bp (8.3 Mb) |
 | N50 | 3,893,724 bp (3.9 Mb) |
 
-### Results of the first attempts
-Flye initially generated 87 contigs during the contigger stage, but the final assembly contains only 1 fragment (1,782,011 bp). 86 contigs were filtered out due to low quality or being identified as redundant sequences.
 
-The final assembly size of 1.78 Mb is smaller than expected for chromosome 3. Based on the complete genome size of 191 Mb across 14 chromosomes, chromosome 3 would be expected to be approximately 14 Mb. Using the total read length (10,024,814,876 bp) divided by the mean coverage (598x) gives an estimated genome size of ~16.7 Mb, further suggesting that the assembly may be incomplete.
-
-Only 92.7% of reads aligned to the repeat graph (8,392,594,826 / 9,049,125,522), meaning approximately 7.3% of sequencing data was not incorporated into the final assembly.
-
-**Update after discussion with instructor:**
-The small assembly size (1.78 Mb) was caused by not specifying the 
-`--genome-size` flag in Flye. Without this parameter, Flye 
-automatically estimated the genome size and filtered out contigs 
-it considered less important, resulting in only 1 contig. The 
-assembly was re-run with `--genome-size 16m` to obtain a more 
-complete assembly of chromosome 3.
 
 ### Interpretation
 The assembly resulted in 16 contigs with a total length of 12.4 Mb and 
@@ -277,9 +264,20 @@ seqkit stats -N 50 /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3/00
 | Total length | 21.6 Mb | 1.78 Mb |
 | N50 | 3.9 Mb | 1.78 Mb |
 
+Flye initially generated 87 contigs during the contigger stage, but the final assembly contains only 1 fragment (1,782,011 bp). 86 contigs were filtered out due to low quality or being identified as redundant sequences.
+
+The final assembly size of 1.78 Mb is smaller than expected for chromosome 3. Based on the complete genome size of 191 Mb across 14 chromosomes, chromosome 3 would be expected to be approximately 14 Mb. Using the total read length (10,024,814,876 bp) divided by the mean coverage (598x) gives an estimated genome size of ~16.7 Mb, further suggesting that the assembly may be incomplete.
+
+Only 92.7% of reads aligned to the repeat graph (8,392,594,826 / 9,049,125,522), meaning approximately 7.3% of sequencing data was not incorporated into the final assembly.
+
 After discussion with the course instructor, the assembly was re-run 
 with `--genome-size 16m`, resulting in a more complete assembly of 
-16 contigs and 12.4 Mb.
+16 contigs and 12.4 Mb.The small assembly size (1.78 Mb) was caused by not specifying the 
+`--genome-size` flag in Flye. Without this parameter, Flye 
+automatically estimated the genome size and filtered out contigs 
+it considered less important, resulting in only 1 contig. The 
+assembly was re-run with `--genome-size 16m` to obtain a more 
+complete assembly of chromosome 3.
 
 ## Assembly Evaluation
 
