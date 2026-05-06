@@ -496,6 +496,105 @@ could not be classified with the available library.
 The softmasked assembly (pilon_polished.fasta.masked) is ready for 
 use in structural annotation with BRAKER3.
 
+## RNA-seq Trimming
+
+### Tool
+Trimmomatic v0.39
+
+### Rationale
+Quality trimming was performed on all RNA-seq samples before mapping 
+to remove low quality bases and ensure accurate alignment to the 
+reference genome.
+
+### Command
+```bash
+trimmomatic PE \
+  <sample>_f1.fq.gz \
+  <sample>_r2.fq.gz \
+  <sample>_f1_trimmed.fq.gz \
+  <sample>_f1_unpaired.fq.gz \
+  <sample>_r2_trimmed.fq.gz \
+  <sample>_r2_unpaired.fq.gz \
+  ILLUMINACLIP:$EBROOTTRIMMOMATIC/adapters/TruSeq3-PE.fa:2:30:10 \
+  LEADING:3 \
+  TRAILING:3 \
+  SLIDINGWINDOW:4:15 \
+  MINLEN:36 \
+  -threads 2
+```
+
+### Results
+
+| Sample | Input Read Pairs | Both Surviving | Dropped |
+|--------|-----------------|----------------|---------|
+| Control_1 | ~21M | 21,258,413 (98.84%) | 0.03% |
+| Control_2 | ~21M | 21,569,820 (98.18%) | 0.14% |
+| Control_3 | ~22M | 22,440,698 (98.18%) | 0.14% |
+| Heat_treated_1 | 22,254,075 | 21,848,773 (98.18%) | 0.14% |
+| Heat_treated_2 | 21,629,229 | 21,198,577 (98.18%) | 0.14% |
+| Heat_treated_3 | ~22M | 21,840,506 (98.18%) | 0.14% |
+
+### Troubleshooting
+Several samples encountered Java IOException errors during trimming 
+due to temporary resource unavailability on the cluster. Each sample 
+was re-run individually until successful. All trimmed files were 
+verified using SeqKit to ensure completeness before proceeding to 
+mapping.
+
+### Note
+Trimmed files are stored in:
+`/home/ruixi/Genome-analysis/analyses/01_QC/rna_trimmed/`
+
+## RNA-seq Mapping
+
+### Tool
+HISAT2 v2.2.1
+
+### Rationale
+HISAT2 was used to map trimmed RNA-seq reads to the masked genome 
+assembly. HISAT2 is specifically designed for RNA-seq data as it can 
+detect splice junctions between exons, unlike BWA which is used for 
+DNA reads. The resulting BAM files will be used as input for both 
+BRAKER3 structural annotation and differential expression analysis.
+
+### Commands
+```bash
+# Build genome index
+hisat2-build \
+  /home/ruixi/Genome-analysis/analyses/05_masking_v2/pilon_polished.fasta.masked \
+  /home/ruixi/Genome-analysis/analyses/06_rna_mapping/chr3_index
+
+# Map all samples
+for sample in Control_1 Control_2 Control_3 \
+              Heat_treated_42_12h_1 Heat_treated_42_12h_2 Heat_treated_42_12h_3; do
+  hisat2 -p 2 \
+    -x /home/ruixi/Genome-analysis/analyses/06_rna_mapping/chr3_index \
+    -1 /home/ruixi/Genome-analysis/analyses/01_QC/rna_trimmed/${sample}_f1_trimmed.fq.gz \
+    -2 /home/ruixi/Genome-analysis/analyses/01_QC/rna_trimmed/${sample}_r2_trimmed.fq.gz \
+    | samtools sort -@ 2 -o /home/ruixi/Genome-analysis/analyses/06_rna_mapping/${sample}.bam
+  samtools index /home/ruixi/Genome-analysis/analyses/06_rna_mapping/${sample}.bam
+done
+```
+
+### Results
+
+| Sample | Primary Mapped | Mapping Rate |
+|--------|---------------|--------------|
+| Control_1 | 3,346,744 | 7.87% |
+| Control_2 | 2,874,551 | 6.66% |
+| Control_3 | 3,047,379 | 6.79% |
+| Heat_treated_1 | 3,071,846 | 7.03% |
+| Heat_treated_2 | 2,957,482 | 6.98% |
+| Heat_treated_3 | 3,356,627 | 7.68% |
+
+### Interpretation
+The mapping rate of 6-8% across all samples is expected, as we only 
+assembled chromosome 3 which represents approximately 6.5% of the 
+complete genome (12.4 Mb / 191 Mb). RNA-seq reads originate from 
+genes across the entire genome, so only reads from chromosome 3 genes 
+are expected to map. The consistent mapping rates across all samples 
+suggest no technical issues with the data.
+
 ## Extra analyses (optional, for higher grade)
 - Scaffold assembly with Hi-C data (Yahs) 
 - Gene enrichment analysis for DEGs (rrvgo)
