@@ -595,6 +595,84 @@ genes across the entire genome, so only reads from chromosome 3 genes
 are expected to map. The consistent mapping rates across all samples 
 suggest no technical issues with the data.
 
+## Structural Annotation
+
+### Tool
+BRAKER3 v3.0.8
+
+### Rationale
+BRAKER3 combines GeneMark-ETP and AUGUSTUS to predict gene structures 
+using both RNA-seq and protein evidence. It was run in ETP (Evidence 
+from Transcripts and Proteins) mode, which uses three types of evidence:
+1. Masked genome sequence
+2. RNA-seq BAM files (from HISAT2 mapping)
+3. Protein sequences from related species (*Ceratodon purpureus*)
+
+### Setup
+AUGUSTUS config directory was copied from the singularity container:
+```bash
+singularity exec \
+  -B /home/ruixi:/home/ruixi \
+  /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/braker3.sif \
+  cp -r /opt/Augustus/config/. /home/ruixi/bin/augustus_config/
+```
+
+### Command
+```bash
+singularity exec \
+  -B "$Home":"$Home" \
+  -B "$AUGUSTUS_CONFIG_PATH":/augustus_config \
+  -B "$TMPDIR":/tmp \
+  /proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/braker3.sif \
+  braker.pl \
+    --genome=/home/ruixi/Genome-analysis/analyses/05_masking_v2/pilon_polished_min10000.fasta.masked \
+    --softmasking \
+    --bam=Control_1.bam,Control_2.bam,Control_3.bam,Heat_treated_42_12h_1.bam,Heat_treated_42_12h_2.bam,Heat_treated_42_12h_3.bam \
+    --species=Niphotrichum_japonicum_2 \
+    --prot_seq=/home/ruixi/Genome-analysis/C_purpureus.faa \
+    --threads=8 \
+    --workingdir=/home/ruixi/Genome-analysis/analyses/06_annotation_v2 \
+    --AUGUSTUS_CONFIG_PATH=/augustus_config
+```
+
+### Parameters
+| Parameter | Value | Rationale |
+|-----------|-------|-----------|
+| `--genome` | `pilon_polished_min10000.fasta.masked` | Softmasked assembly filtered for contigs >=10000 bp |
+| `--softmasking` | - | Tells BRAKER3 that genome is softmasked |
+| `--bam` | 6 BAM files | RNA-seq evidence from all 6 samples |
+| `--prot_seq` | `C_purpureus.faa` | Protein evidence from related moss species |
+| `--species` | `Niphotrichum_japonicum_2` | New species name for AUGUSTUS training |
+| `--threads` | 8 | Required for optimize_augustus.pl step |
+
+### Troubleshooting
+BRAKER3 repeatedly failed at the optimize_augustus.pl step with the 
+error "Could not read accuracy values from predictions.txt". This was 
+because BRAKER3 internally uses --cpus=8 for optimization, which 
+exceeded our initial 2-core allocation. The issue was resolved by 
+using 8 cores as recommended by the course instructor.
+
+Contigs shorter than 10,000 bp were filtered out before running 
+BRAKER3, as short contigs can cause issues during AUGUSTUS training.
+
+### Results
+| Metric | Value |
+|--------|-------|
+| Transcripts predicted | 35,523 |
+| Genes predicted | 35,140 |
+| Proteins predicted | 1,894 |
+| Initial training accuracy | 0.726 |
+
+### Interpretation
+BRAKER3 predicted 1,894 proteins on chromosome 3. This is consistent 
+with the expected number of genes on chromosome 3, which represents 
+approximately 6.5% of the complete genome (12.4 Mb / 191 Mb). The 
+original paper reported 26,898 protein-coding genes for the complete 
+genome, so chromosome 3 would be expected to contain approximately 
+1,700-2,000 genes. The high number of gene/transcript records in the 
+GTF file (35,140/35,523) reflects multiple features per gene 
+(exons, CDS, etc.) rather than unique genes.
+
 ## Extra analyses (optional, for higher grade)
 - Scaffold assembly with Hi-C data (Yahs) 
 - Gene enrichment analysis for DEGs (rrvgo)
