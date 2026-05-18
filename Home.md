@@ -673,6 +673,68 @@ genome, so chromosome 3 would be expected to contain approximately
 GTF file (35,140/35,523) reflects multiple features per gene 
 (exons, CDS, etc.) rather than unique genes.
 
+## Functional Annotation
+
+### Tool
+eggNOGmapper v2.1.13
+
+### Rationale
+eggNOGmapper was used to assign functional annotations to the predicted 
+proteins from BRAKER3. It uses precomputed eggNOG orthology assignments 
+to provide GO terms, KEGG pathways, and functional descriptions for 
+each predicted protein.
+
+### Input
+- Predicted proteins from BRAKER3: `braker.aa` (1,894 proteins)
+
+### Command
+```bash
+emapper.py \
+  -i /home/ruixi/Genome-analysis/analyses/06_annotation_v2/braker.aa \
+  --output braker_eggnog \
+  --output_dir /home/ruixi/Genome-analysis/analyses/07_functional_annotation \
+  --data_dir /home/ruixi/Genome-analysis/resources/eggnog-mapper/rackham \
+  -m diamond \
+  --cpu 2
+```
+
+### Parameters
+| Parameter | Value | Rationale |
+|-----------|-------|-----------|
+| `-i` | `braker.aa` | Input protein sequences from BRAKER3 |
+| `-m` | `diamond` | Search method (faster than hmmer) |
+| `--data_dir` | `rackham/` | eggNOG database location on UPPMAX |
+| `--cpu` | 2 | Maximum allowed cores on UPPMAX |
+
+### Results
+| Metric | Value |
+|--------|-------|
+| Input proteins | 1,894 |
+| Successfully annotated | 1,393 |
+| Annotation rate | 92.2% |
+
+### Output files
+- `braker_eggnog.emapper.annotations` — functional annotations including GO terms, KEGG pathways
+- `braker_eggnog.emapper.hits` — homology search hits
+- `braker_eggnog.emapper.seed_orthologs` — seed ortholog assignments
+
+### Example annotations
+| Gene | Function | GO terms |
+|------|----------|---------|
+| g3.t1 | UBP1-associated protein | RNA binding, mRNA processing |
+| g5.t1 | E3 ubiquitin-protein ligase | Protein ubiquitination, proteolysis |
+
+### Interpretation
+92.2% of predicted proteins (1,393/1,894) received functional 
+annotations, indicating that most genes on chromosome 3 have 
+homologs in related organisms. The high annotation rate suggests 
+that the predicted genes are real and conserved across plants.
+
+The annotated functions include a wide range of biological processes 
+such as RNA binding, protein ubiquitination, and stress response 
+pathways, which is consistent with the diverse gene content expected 
+on a plant chromosome.
+
 ### Gene density analysis
 
 To evaluate the annotation quality, gene density was calculated and 
@@ -701,6 +763,89 @@ within a reasonable range. The difference may be due to:
 Note: the number of predicted proteins (1,894) is slightly higher than 
 the number of annotated genes (1,511), as some genes may have multiple 
 transcripts but are counted as a single gene in the GTF file.
+
+## Differential Expression Analysis
+
+### Tool
+DESeq2 (R package)
+
+### Rationale
+DESeq2 was used to identify differentially expressed genes (DEGs) 
+between control (20°C) and heat-treated (42°C, 12h) conditions. 
+DESeq2 uses negative binomial distribution to model RNA-seq count 
+data and corrects for multiple testing using the Benjamini-Hochberg 
+method.
+
+### Input
+- Count table from featureCounts: `counts.txt`
+- 6 samples: 3 Control replicates, 3 Heat-treated replicates
+
+### R Script
+```r
+library(DESeq2)
+
+# Read counts
+counts <- read.table("counts.txt", header = TRUE, skip = 1, row.names = 1)
+counts_data <- counts[, 6:11]
+colnames(counts_data) <- c("Control_1", "Control_2", "Control_3",
+                            "Heat_1", "Heat_2", "Heat_3")
+
+# Sample information
+coldata <- data.frame(
+  condition = factor(c("Control", "Control", "Control",
+                       "Heat", "Heat", "Heat")),
+  row.names = colnames(counts_data)
+)
+
+# DESeq2 analysis
+dds <- DESeqDataSetFromMatrix(countData = counts_data,
+                              colData = coldata,
+                              design = ~ condition)
+dds <- dds[rowSums(counts(dds)) >= 10, ]
+dds <- DESeq(dds)
+res <- results(dds, contrast = c("condition", "Heat", "Control"))
+```
+
+### Results
+
+| Metric | Value |
+|--------|-------|
+| Total genes analyzed | 1,289 |
+| Upregulated (LFC > 0, padj < 0.1) | 260 (20%) |
+| Downregulated (LFC < 0, padj < 0.1) | 277 (21%) |
+| Total DEGs | 537 (41%) |
+| Outliers | 8 (0.62%) |
+
+**Top upregulated genes:**
+| Gene | log2FoldChange | padj |
+|------|---------------|------|
+| g549 | 8.57 | 2.78e-18 |
+| g14 | 5.53 | 2.35e-20 |
+| g13 | 5.06 | 7.97e-20 |
+
+**Top downregulated genes:**
+| Gene | log2FoldChange | padj |
+|------|---------------|------|
+| g1077 | -6.16 | 2.25e-24 |
+| g1343 | -6.49 | 2.61e-09 |
+| g1433 | -4.87 | 4.14e-08 |
+
+### Interpretation
+DESeq2 identified 537 DEGs (41%) out of 1,289 analyzed genes, with 
+260 upregulated and 277 downregulated after 12 hours of heat treatment 
+at 42°C. This is consistent with the original paper which reported 
+37.44% of genes showing differential expression under heat stress.
+
+The volcano plot shows a symmetric distribution of up and downregulated 
+genes, with several highly significant genes showing large fold changes 
+(LFC > 5). The similar number of up and downregulated genes suggests 
+a broad transcriptional reprogramming in response to heat stress.
+
+These results are based on chromosome 3 only, which represents 
+approximately 6.5% of the complete genome. The DEG proportion (41%) 
+is slightly higher than the paper's reported 37.44%, which could 
+reflect the specific gene content of chromosome 3 or differences in 
+the annotation used.
 
 ## Extra analyses (optional, for higher grade)
 - Scaffold assembly with Hi-C data (Yahs) 
