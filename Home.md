@@ -860,6 +860,65 @@ is slightly higher than the paper's reported 37.44%, which could
 reflect the specific gene content of chromosome 3 or differences in 
 the annotation used.
 
+## Conclusions
+
+This project re-analyzed the genomic and transcriptomic data from 
+Zhou et al. (2023) for chromosome 3 of *Niphotrichum japonicum*, 
+a heat-tolerant moss species.
+
+### Genome Assembly and Quality
+A chromosome-level assembly of chromosome 3 was successfully generated 
+using Flye with Nanopore long reads, resulting in 16 contigs with a 
+total length of 12.4 Mb and an N50 of 2.4 Mb. The assembly was polished 
+using Pilon with Illumina short reads, improving accuracy while 
+maintaining the same number of contigs. Assembly quality was confirmed 
+by QUAST and BUSCO (8.7% completeness), which is consistent with 
+expectations for a single chromosome representing ~6.5% of the complete 
+genome.
+
+### Repeat Content
+RepeatMasker identified 16.08% of the assembly as repetitive elements, 
+with LTR retrotransposons (Gypsy/DIRS1 and Ty1/Copia) as the dominant 
+repeat types, consistent with the original paper which reported LTR 
+elements as the major transposable element component.
+
+### Gene Annotation
+Structural annotation with BRAKER3 predicted 1,511 genes with a gene 
+density of 12.19 genes/100 kb, comparable to the paper's reported 
+14.39 genes/100 kb. Functional annotation with eggNOGmapper successfully 
+annotated 92.2% of predicted proteins, indicating high conservation 
+of chromosome 3 genes with related plant species.
+
+### Heat Stress Response
+Differential expression analysis revealed 537 DEGs (41%) out of 1,289 
+analyzed genes, with 260 upregulated and 277 downregulated after 12 
+hours of heat treatment at 42°C. This is consistent with the original 
+paper's finding that 37.44% of genes showed differential expression 
+under heat stress. The similar proportion of up and downregulated genes 
+suggests a broad transcriptional reprogramming in response to heat stress 
+on chromosome 3.
+
+### Comparison with Original Paper
+Our results are generally consistent with the original paper, with 
+differences primarily explained by the fact that we analyzed only 
+chromosome 3 instead of the complete genome:
+
+| Metric | Our result (chr3) | Paper (complete genome) |
+|--------|------------------|------------------------|
+| Assembly size | 12.4 Mb | 191.61 Mb |
+| GC content | 41.65% | 41.86% |
+| Gene density | 12.19 genes/100 kb | 14.39 genes/100 kb |
+| Repeat content | 16.08% | 34.74% |
+| BUSCO completeness | 8.7% | ~97% |
+| DEG proportion | 41% | 37.44% |
+
+### Limitations
+- Only chromosome 3 was analyzed, limiting the scope of conclusions
+- RNA-seq mapping rate was low (6-8%) due to single chromosome assembly
+- Repeat masking may be incomplete due to limited custom repeat library
+- BRAKER3 optimization step was skipped, potentially affecting gene 
+  prediction accuracy
+
 ## Extra analyses (optional, for higher grade)
 - Scaffold assembly with Hi-C data (Yahs) 
 - Gene enrichment analysis for DEGs (rrvgo)
