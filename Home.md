@@ -830,6 +830,18 @@ res <- results(dds, contrast = c("condition", "Heat", "Control"))
 | g1343 | -6.49 | 2.61e-09 |
 | g1433 | -4.87 | 4.14e-08 |
 
+### Volcano Plot
+
+The volcano plot below shows the distribution of differentially 
+expressed genes between heat-treated and control conditions. 
+Red points indicate significantly upregulated genes (LFC > 1, 
+padj < 0.1), blue points indicate significantly downregulated 
+genes (LFC < -1, padj < 0.1), and grey points are not 
+significantly differentially expressed.
+
+[<img width="800" height="600" alt="volcano_plot" src="https://github.com/user-attachments/assets/2008c92d-b7d4-4d83-a250-de98948049c8" />]
+
+
 ### Interpretation
 DESeq2 identified 537 DEGs (41%) out of 1,289 analyzed genes, with 
 260 upregulated and 277 downregulated after 12 hours of heat treatment 
