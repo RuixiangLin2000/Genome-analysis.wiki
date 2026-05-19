@@ -1015,6 +1015,48 @@ compatibility issue between the assembly meryl database format and
 the Merqury plot script. QV and completeness were calculated 
 manually using meryl statistics.
 
+### Discussion
+
+**1. What is a k-mer and why is it useful in assembling genomes?**
+A k-mer is a substring of length k from a DNA sequence. For example, 
+with k=15, every possible 15 nucleotide substring is a k-mer. K-mers 
+are useful in genome assembly because they allow us to:
+- Identify overlaps between reads without aligning full sequences
+- Estimate genome size and ploidy from the frequency distribution
+- Evaluate assembly quality by comparing k-mers in raw reads versus 
+  the assembly
+
+**2. What does your k-mer distribution look like? Is it different from your expectations?**
+The 15-mer distribution from Nanopore reads shows a very steep peak 
+at low multiplicities (2-20x) that rapidly decreases and flattens out. 
+This is different from the expected bimodal distribution typically seen 
+with Illumina data, where there is a clear peak corresponding to the 
+mean coverage depth. The unusual distribution is expected for Nanopore 
+data due to its higher error rate (~10-15%), which generates many unique 
+error k-mers appearing only once or twice. When Illumina reads (k=21) 
+were used instead, the analysis gave a more reliable completeness 
+estimate of 96.82%.
+
+**3. Why does Merqury use raw reads and not the assembly as "ground truth"?**
+Merqury uses raw reads as "ground truth" because the assembly is derived 
+from the reads and may contain errors, collapsed repeats, or missing 
+regions. The raw reads represent the actual sequenced DNA and are 
+therefore a more reliable reference for evaluating assembly quality. 
+If the assembly were used as ground truth, errors in the assembly would 
+not be detected. By comparing assembly k-mers against raw read k-mers, 
+Merqury can identify k-mers present in the assembly but absent in the 
+reads, which likely represent assembly errors.
+
+**4. Why is choosing k important?**
+Choosing k is important because it affects the specificity and 
+sensitivity of k-mer analysis. A small k (e.g., k=15) means shorter 
+sequences that occur more frequently by chance, leading to more false 
+overlaps and difficulty distinguishing unique regions from repeats. 
+A large k (e.g., k=31) provides more specificity but requires higher 
+coverage to observe all k-mers. We used k=15 for Nanopore and k=21 
+for Illumina, as Illumina data has lower error rates and can support 
+larger k values.
+
 ## Synteny Analysis with Ceratodon purpureus
 
 ### Tool
@@ -1070,6 +1112,50 @@ areas, where multiple contigs align to the same position.
 The overall synteny pattern confirms that chromosome 3 of *N. japonicum* 
 shares conserved genomic regions with *C. purpureus*, consistent with 
 their shared evolutionary history as mosses.
+
+### Discussion
+
+**1. If two regions share many homologous genes but in different orders, are they syntenic? Why/why not?**
+No, they are not syntenic. Synteny requires not only the presence of 
+homologous genes but also the conservation of their order and orientation 
+along the chromosome. Regions with homologous genes in different orders 
+have undergone chromosomal rearrangements such as inversions or 
+translocations since their divergence from a common ancestor. True 
+synteny implies that the genomic organization has been conserved 
+throughout evolution.
+
+**2. Why is gene order (and not just sequence similarity) important for identifying evolutionary relationships?**
+Gene order provides information about chromosomal evolution that sequence 
+similarity alone cannot reveal. Conserved gene order between species 
+suggests that this genomic region has been under selective pressure to 
+maintain its organization, possibly due to co-regulation of adjacent 
+genes or functional constraints. Additionally, chromosomal rearrangements 
+are relatively rare events, so shared gene order is strong evidence of 
+common ancestry. Sequence similarity can arise through convergent 
+evolution, whereas conserved gene order is a more reliable indicator 
+of true evolutionary relationships.
+
+**3. What does it imply if two syntenic blocks are conserved between two distantly related organisms?**
+Conserved syntenic blocks between distantly related organisms suggest 
+that this genomic organization has been maintained by natural selection 
+throughout a long evolutionary history. It implies that the gene order 
+in these blocks is functionally important, possibly because the genes 
+are co-regulated, their protein products interact, or rearrangement of 
+this region would be deleterious. It also provides evidence of a common 
+ancestral genome organization that predates the divergence of these 
+two lineages.
+
+**4. In your synteny analysis with a related genome, what syntenic blocks did you find? What does it suggest?**
+Our BLAST analysis against *Ceratodon purpureus* identified 8,601 hits, 
+and the D-Genies dot plot showed that our chromosome 3 contigs primarily 
+align to *C. purpureus* chromosome CM026426.1. This suggests a syntenic 
+relationship between chromosome 3 of *N. japonicum* and this chromosome 
+of *C. purpureus*. The conservation of syntenic blocks between these 
+two moss species is consistent with their shared evolutionary history 
+and supports the findings of Zhou et al. (2023), which also identified 
+synteny between *N. japonicum* and *C. purpureus*. A vertical cluster 
+of alignments at ~88.5 Mb in the reference genome likely represents a 
+repeat-rich region such as rDNA or transposon-enriched areas.
 
 
 # Time frame
