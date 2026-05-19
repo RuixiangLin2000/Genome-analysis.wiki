@@ -673,6 +673,35 @@ genome, so chromosome 3 would be expected to contain approximately
 GTF file (35,140/35,523) reflects multiple features per gene 
 (exons, CDS, etc.) rather than unique genes.
 
+### Gene density analysis
+
+To evaluate the annotation quality, gene density was calculated and 
+compared to the original paper:
+
+```bash
+# Count number of genes in GTF file
+grep -P "\tgene\t" /home/ruixi/Genome-analysis/analyses/06_annotation_v2/braker.gtf | wc -l
+```
+
+| Metric | Our result | Paper (complete genome) |
+|--------|-----------|------------------------|
+| Number of genes | 1,511 | 26,898 |
+| Genome size | 12.4 Mb | 191.61 Mb |
+| Gene density | 12.19 genes/100 kb | 14.39 genes/100 kb |
+
+Our gene density (12.19 genes/100 kb) is slightly lower than the 
+reported value in the original paper (14.39 genes/100 kb), but is 
+within a reasonable range. The difference may be due to:
+- BRAKER3 training was based on chromosome 3 data only, which may 
+  result in a less optimized gene model compared to training on the 
+  complete genome
+- Contigs shorter than 10,000 bp were filtered out before annotation, 
+  which may have removed some gene-containing regions
+
+Note: the number of predicted proteins (1,894) is slightly higher than 
+the number of annotated genes (1,511), as some genes may have multiple 
+transcripts but are counted as a single gene in the GTF file.
+
 ## Functional Annotation
 
 ### Tool
@@ -734,35 +763,6 @@ The annotated functions include a wide range of biological processes
 such as RNA binding, protein ubiquitination, and stress response 
 pathways, which is consistent with the diverse gene content expected 
 on a plant chromosome.
-
-### Gene density analysis
-
-To evaluate the annotation quality, gene density was calculated and 
-compared to the original paper:
-
-```bash
-# Count number of genes in GTF file
-grep -P "\tgene\t" /home/ruixi/Genome-analysis/analyses/06_annotation_v2/braker.gtf | wc -l
-```
-
-| Metric | Our result | Paper (complete genome) |
-|--------|-----------|------------------------|
-| Number of genes | 1,511 | 26,898 |
-| Genome size | 12.4 Mb | 191.61 Mb |
-| Gene density | 12.19 genes/100 kb | 14.39 genes/100 kb |
-
-Our gene density (12.19 genes/100 kb) is slightly lower than the 
-reported value in the original paper (14.39 genes/100 kb), but is 
-within a reasonable range. The difference may be due to:
-- BRAKER3 training was based on chromosome 3 data only, which may 
-  result in a less optimized gene model compared to training on the 
-  complete genome
-- Contigs shorter than 10,000 bp were filtered out before annotation, 
-  which may have removed some gene-containing regions
-
-Note: the number of predicted proteins (1,894) is slightly higher than 
-the number of annotated genes (1,511), as some genes may have multiple 
-transcripts but are counted as a single gene in the GTF file.
 
 ## Differential Expression Analysis
 
