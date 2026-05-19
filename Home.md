@@ -922,6 +922,99 @@ chromosome 3 instead of the complete genome:
 - Assembly Evaluation with Merqury
 - Plotting Synteny with a Related Genome
 
+## Assembly Evaluation with Merqury
+
+### Tool
+Merqury v20240628
+
+### Rationale
+Merqury evaluates assembly quality by comparing k-mers in the raw 
+reads against k-mers in the assembly. Unlike reference-based methods, 
+Merqury uses the raw reads as "ground truth" to assess assembly 
+completeness and accuracy without needing a reference genome.
+
+### Commands
+```bash
+# Step 1: Build meryl k-mer database from Nanopore reads (k=15)
+meryl count k=15 \
+  chr3_clean_nanopore.fq.gz \
+  output chr3_15mers.meryl
+
+# Step 2: Build meryl k-mer database from Illumina reads (k=21)
+meryl count k=21 \
+  chr3_illumina_R1.fastq.gz \
+  chr3_illumina_R2.fastq.gz \
+  output chr3_illumina_21mers.meryl
+
+# Step 3: Build assembly k-mer database
+meryl count k=21 \
+  pilon_polished.fasta \
+  output pilon_polished_21mers.meryl
+
+# Step 4: Find k-mers only in assembly (error k-mers)
+meryl difference \
+  pilon_polished_21mers.meryl \
+  chr3_illumina_21mers.meryl \
+  output pilon_only_kmers.meryl
+
+# Step 5: Calculate statistics
+meryl statistics pilon_polished_21mers.meryl
+meryl statistics pilon_only_kmers.meryl
+```
+
+### K-mer distribution (Nanopore reads, k=15)
+
+[insert kmer_distribution.png here]
+<img width="800" height="600" alt="kmer_distribution" src="https://github.com/user-attachments/assets/be79494e-8a8a-4a9a-bc98-7c9654c55203" />
+
+
+The 15-mer frequency distribution from Nanopore reads shows a steep 
+peak at low multiplicities (2-20x) followed by a flat distribution. 
+This is characteristic of Nanopore data due to its higher error rate, 
+which generates many unique error k-mers appearing only once or twice. 
+The true genome k-mers are expected around the mean coverage depth 
+(598x) but are difficult to distinguish due to the high error rate.
+
+### QV and Completeness Results (Illumina k-mers, k=21)
+
+| Metric | Value |
+|--------|-------|
+| Assembly distinct k-mers | 11,517,273 |
+| Error k-mers (assembly only) | 366,010 |
+| Completeness | 96.82% |
+| QV score | 14.98 |
+
+### Interpretation
+
+**Completeness (96.82%):**
+96.82% of the assembly k-mers are supported by Illumina reads, 
+indicating that the assembly is highly complete. Only 3.18% of 
+assembly k-mers were not found in the Illumina reads, suggesting 
+very few assembly errors or gaps.
+
+**QV score (14.98):**
+The QV score of ~15 indicates approximately 3 errors per 100 bp. 
+This is lower than the typical high-quality assembly threshold 
+(QV > 40), which is expected because:
+- The base assembly was generated from Nanopore reads, which have 
+  a higher error rate than Illumina reads
+- Only one round of Pilon polishing was performed
+- The QV is being evaluated using Illumina reads against a 
+  Nanopore-based assembly
+
+**Nanopore vs Illumina k-mer analysis:**
+The Nanopore k-mer distribution was not suitable for QV calculation 
+due to the high error rate of Nanopore sequencing, which produces 
+many unique error k-mers. Illumina reads were used instead as they 
+have much lower error rates (~0.1%), providing a more reliable 
+"ground truth" for assembly evaluation.
+
+### Note
+The Merqury spectra-cn plots could not be generated due to a 
+compatibility issue between the assembly meryl database format and 
+the Merqury plot script. QV and completeness were calculated 
+manually using meryl statistics.
+
 ## Synteny Analysis with Ceratodon purpureus
 
 ### Tool
