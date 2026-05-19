@@ -922,6 +922,63 @@ chromosome 3 instead of the complete genome:
 - Assembly Evaluation with Merqury
 - Plotting Synteny with a Related Genome
 
+## Synteny Analysis with Ceratodon purpureus
+
+### Tool
+BLAST+ v2.17.0 and D-Genies (online)
+
+### Rationale
+Synteny analysis was performed to compare the genomic structure of 
+chromosome 3 of *N. japonicum* with the genome of the related moss 
+species *Ceratodon purpureus*. Both species are mosses and share a 
+common ancestor, so conserved syntenic blocks are expected between 
+their genomes. The original paper (Zhou et al. 2023) also performed 
+synteny analysis with *C. purpureus* (Figure 2C).
+
+### Commands
+```bash
+# Make BLAST database
+makeblastdb \
+  -in C_purpureus.fna \
+  -dbtype nucl \
+  -out C_purpureus_db
+
+# Run BLAST
+blastn \
+  -query pilon_polished.fasta \
+  -db C_purpureus_db \
+  -outfmt 6 \
+  -num_threads 2 \
+  -evalue 1e-10 \
+  -out synteny_blast.txt
+```
+
+### Results
+- Total BLAST hits: 8,601
+- Visualization performed using D-Genies with minimap2
+
+[insert synteny plot here]
+<img width="5000" height="5000" alt="map_pilon_polished_to_C_purpureus" src="https://github.com/user-attachments/assets/3c3e8d89-d75c-4f28-a018-f77ca4aa1e12" />
+
+
+### Interpretation
+The dot plot shows that our chromosome 3 contigs primarily align to 
+*C. purpureus* chromosome CM026426.1, suggesting a syntenic 
+relationship between these regions. This is consistent with the 
+original paper which identified synteny between *N. japonicum* and 
+*C. purpureus* chromosomes.
+
+The yellow scattered points throughout the plot represent low-similarity 
+alignments, likely from repetitive sequences or assembly fragmentation. 
+A vertical cluster of points at ~88.5 Mb in the reference genome 
+indicates a repeat-rich region, possibly rDNA or transposon-enriched 
+areas, where multiple contigs align to the same position.
+
+The overall synteny pattern confirms that chromosome 3 of *N. japonicum* 
+shares conserved genomic regions with *C. purpureus*, consistent with 
+their shared evolutionary history as mosses.
+
+
 # Time frame
 ## Checkpoints(from course schedule)
 |Date    |Goal                                       |
