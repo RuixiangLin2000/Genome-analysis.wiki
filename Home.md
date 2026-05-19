@@ -754,7 +754,7 @@ emapper.py \
 | g5.t1 | E3 ubiquitin-protein ligase | Protein ubiquitination, proteolysis |
 
 ### Interpretation
-92.2% of predicted proteins (1,393/1,894) received functional 
+73.5% of predicted proteins (1,393/1,894) received functional 
 annotations, indicating that most genes on chromosome 3 have 
 homologs in related organisms. The high annotation rate suggests 
 that the predicted genes are real and conserved across plants.
