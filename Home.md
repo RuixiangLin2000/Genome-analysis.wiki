@@ -958,7 +958,7 @@ blastn \
 - Visualization performed using D-Genies with minimap2
 
 [insert synteny plot here]
-<img width="5000" height="5000" alt="map_pilon_polished_to_C_purpureus" src="https://github.com/user-attachments/assets/3c3e8d89-d75c-4f28-a018-f77ca4aa1e12" />
+<img width="800" height="600" alt="map_pilon_polished_to_C_purpureus" src="https://github.com/user-attachments/assets/3c3e8d89-d75c-4f28-a018-f77ca4aa1e12" />
 
 
 ### Interpretation
