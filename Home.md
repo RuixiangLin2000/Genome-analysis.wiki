@@ -846,8 +846,7 @@ significantly differentially expressed.
 ### Interpretation
 DESeq2 identified 537 DEGs (41%) out of 1,289 analyzed genes, with 
 260 upregulated and 277 downregulated after 12 hours of heat treatment 
-at 42°C. This is consistent with the original paper which reported 
-37.44% of genes showing differential expression under heat stress.
+at 42°C.
 
 The volcano plot shows a symmetric distribution of up and downregulated 
 genes, with several highly significant genes showing large fold changes 
