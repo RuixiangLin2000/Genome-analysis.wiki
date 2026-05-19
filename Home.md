@@ -919,8 +919,8 @@ chromosome 3 instead of the complete genome:
   prediction accuracy
 
 ## Extra analyses (optional, for higher grade)
-- Scaffold assembly with Hi-C data (Yahs) 
-- Gene enrichment analysis for DEGs (rrvgo)
+- Assembly Evaluation with Merqury
+- Plotting Synteny with a Related Genome
 
 # Time frame
 ## Checkpoints(from course schedule)
