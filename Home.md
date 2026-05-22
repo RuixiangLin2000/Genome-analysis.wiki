@@ -161,12 +161,10 @@ fastqc \
 
 **Changes after trimming:**
 - Sequence Duplication Levels remains as warning (67% remaining if 
-  deduplicated), consistent with pre-trimming result. This is expected 
-  as duplication levels reflect sequencing depth, not read quality.
+  deduplicated), consistent with pre-trimming result. 
 - Minimum read length increased from 30 bp to 36 bp, consistent 
   with MINLEN:36 parameter
-- Per base sequence quality remained high throughout, confirming 
-  the raw data was already of good quality
+- Per base sequence quality remained high throughout.
 - Overall 98.84% of read pairs were retained, with only 0.03% dropped
 
 Results for R2 are consistent with R1, showing the same warnings 
@@ -174,8 +172,7 @@ and similar quality metrics.
 
 The minimal changes observed after trimming are expected, as the raw 
 data filename (`chr3_clean_nanopore.fq.gz`, `chr3_illumina_R1.fastq.gz`) 
-suggests the data may have already undergone preprocessing by the course 
-instructors, which is consistent with the student manual noting that 
+suggests the data may have undergone preprocessing, which is consistent with the student manual noting that 
 "trimmed reads are provided for some projects". This is further supported 
 by the absence of adapter contamination and high base quality scores 
 observed in the pre-trimming FastQC report.
@@ -264,7 +261,7 @@ seqkit stats -N 50 /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3/00
 | Total length | 21.6 Mb | 1.78 Mb |
 | N50 | 3.9 Mb | 1.78 Mb |
 
-Flye initially generated 87 contigs during the contigger stage, but the final assembly contains only 1 fragment (1,782,011 bp). 86 contigs were filtered out due to low quality or being identified as redundant sequences.
+Flye initially generated 87 contigs during the contigger stage, but the final assembly contains only 1 fragment (1,782,011 bp). 86 contigs were filtered out, possibly due to low quality or being identified as redundant sequences.
 
 The final assembly size of 1.78 Mb is smaller than expected for chromosome 3. Based on the complete genome size of 191 Mb across 14 chromosomes, chromosome 3 would be expected to be approximately 14 Mb. Using the total read length (10,024,814,876 bp) divided by the mean coverage (598x) gives an estimated genome size of ~16.7 Mb, further suggesting that the assembly may be incomplete.
 
@@ -272,7 +269,7 @@ Only 92.7% of reads aligned to the repeat graph (8,392,594,826 / 9,049,125,522),
 
 After discussion with the course instructor, the assembly was re-run 
 with `--genome-size 16m`, resulting in a more complete assembly of 
-16 contigs and 12.4 Mb.The small assembly size (1.78 Mb) was caused by not specifying the 
+16 contigs and 12.4 Mb. The small assembly size (1.78 Mb) was caused by not specifying the 
 `--genome-size` flag in Flye. Without this parameter, Flye 
 automatically estimated the genome size and filtered out contigs 
 it considered less important, resulting in only 1 contig. 
@@ -326,8 +323,7 @@ busco \
 **Interpretation:**
 Pilon polishing increased the total assembly length by 24,250 bp, 
 correcting sequencing errors introduced by Nanopore sequencing. GC 
-content decreased slightly from 41.79% to 41.65%, moving closer to 
-the reported genome GC content of 41.86% in the original paper. No 
+content decreased slightly from 41.79% to 41.65%. No 
 unknown bases (N's) were present in either assembly, indicating high 
 assembly quality. The L50 of 2 indicates that only 2 contigs are 
 needed to cover 50% of the total assembly length.
@@ -345,11 +341,11 @@ needed to cover 50% of the total assembly length.
 | Total BUSCO groups | 425 |
 
 **Interpretation:**
-The BUSCO completeness score of 8.7% is expected given that we only 
+The BUSCO completeness score of 8.7% is expected, given that we only 
 assembled chromosome 3, which represents approximately 6.5% of the 
 complete genome (12.4 Mb / 191 Mb). The viridiplantae_odb10 database 
 contains 425 conserved genes distributed across the entire genome, so 
-only a small fraction are expected on chromosome 3. The original paper 
+only a small fraction is expected on chromosome 3. The original paper 
 reported a BUSCO score of ~97% for the complete genome assembly. 
 Compared to the first assembly (1.6%, 7/425), the new assembly shows 
 a significant improvement (8.7%, 37/425), confirming that the 
@@ -413,9 +409,7 @@ java -Xmx96G -jar $EBROOTPILON/pilon.jar \
 ### Interpretation
 Pilon increased the total assembly length by 24,250 bp, correcting 
 sequencing errors introduced by Nanopore sequencing. The number of 
-contigs remained the same (16), and N50 slightly improved. GC content 
-moved closer to the reported genome GC content of 41.86% in the 
-original paper. The minimal changes observed are expected, as the 
+contigs remained the same (16), and N50 slightly improved. The minimal changes observed are expected, as the 
 Flye assembly was already of high quality.
 
 ## Repeat Masking
@@ -479,22 +473,13 @@ RepeatMasker \
 | Simple repeats | 2,474 elements (0.97%) |
 
 ### Interpretation
-16.08% of the chromosome 3 assembly was softmasked. The dominant 
-repeat types are Gypsy/DIRS1 LTR retrotransposons (2.52%) and 
-Ty1/Copia LTR retrotransposons (0.54%), consistent with the original 
-paper which reported LTR elements as the major transposable element 
-component (32.34% of complete genome). DNA transposons were also 
-detected (0.41%), which were absent in the first assembly analysis.
+16.08% of the chromosome 3 assembly was softmasked. The dominant repeat types are Gypsy/DIRS1 LTR retrotransposons (2.52%) and Ty1/Copia LTR retrotransposons (0.54%), which is lower than the original paper's reported repeat content of 32.34% for the complete genome. However, the repeat type composition is consistent, with LTR elements being the dominant component in both cases. DNA transposons were also detected (0.41%), which were absent in the first assembly analysis.
 
 The masking percentage (16.08%) is lower than the reported 34.74% 
-for the complete genome, likely because the custom repeat library was 
-built from chromosome 3 alone rather than the complete genome, 
-resulting in an incomplete repeat database. The high proportion of 
+for the complete genome. This may be because the custom repeat library was 
+built from chromosome 3 alone rather than the complete genome. The high proportion of 
 unclassified repeats (11.65%) also suggests that many repeat elements 
 could not be classified with the available library.
-
-The softmasked assembly (pilon_polished.fasta.masked) is ready for 
-use in structural annotation with BRAKER3.
 
 ## Structural Annotation
 
@@ -565,12 +550,12 @@ BRAKER3, as short contigs can cause issues during AUGUSTUS training.
 | Initial training accuracy | 0.726 |
 
 ### Interpretation
-BRAKER3 predicted 1,894 proteins on chromosome 3. This is consistent 
-with the expected number of genes on chromosome 3, which represents 
-approximately 6.5% of the complete genome (12.4 Mb / 191 Mb). The 
-original paper reported 26,898 protein-coding genes for the complete 
+The original paper reported 26,898 protein-coding genes for the complete 
 genome, so chromosome 3 would be expected to contain approximately 
-1,700-2,000 genes. The high number of gene/transcript records in the 
+1,700-2,000 genes. BRAKER3 predicted 1,894 proteins on chromosome 3. 
+This is consistent with the expected number of genes on chromosome 3, which represents 
+approximately 6.5% of the complete genome (12.4 Mb / 191 Mb). 
+The high number of gene/transcript records in the 
 GTF file (35,140/35,523) reflects multiple features per gene 
 (exons, CDS, etc.) rather than unique genes.
 
@@ -601,7 +586,7 @@ within a reasonable range. The difference may be due to:
 
 Note: the number of predicted proteins (1,894) is slightly higher than 
 the number of annotated genes (1,511), as some genes may have multiple 
-transcripts but are counted as a single gene in the GTF file.
+transcripts, but are counted as a single gene in the GTF file.
 
 ## Functional Annotation
 
@@ -648,22 +633,9 @@ emapper.py \
 - `braker_eggnog.emapper.hits` — homology search hits
 - `braker_eggnog.emapper.seed_orthologs` — seed ortholog assignments
 
-### Example annotations
-| Gene | Function | GO terms |
-|------|----------|---------|
-| g3.t1 | UBP1-associated protein | RNA binding, mRNA processing |
-| g5.t1 | E3 ubiquitin-protein ligase | Protein ubiquitination, proteolysis |
 
 ### Interpretation
-73.5% of predicted proteins (1,393/1,894) received functional 
-annotations, indicating that most genes on chromosome 3 have 
-homologs in related organisms. The high annotation rate suggests 
-that the predicted genes are real and conserved across plants.
-
-The annotated functions include a wide range of biological processes 
-such as RNA binding, protein ubiquitination, and stress response 
-pathways, which is consistent with the diverse gene content expected 
-on a plant chromosome.
+73.5% of predicted proteins (1,393/1,894) received functional annotations, indicating that most predicted genes on chromosome 3 have homologs in related organisms. This suggests that the majority of predicted genes are likely real rather than annotation artefacts.
 
 ## RNA-seq Trimming
 
@@ -703,16 +675,19 @@ trimmomatic PE \
 | Heat_treated_2 | ~21M | 21,198,577 (98.18%) | 0.14% |
 | Heat_treated_3 | ~22M | 21,840,506 (98.18%) | 0.14% |
 
+### Interpretation
+All 6 samples retained over 98% of read pairs after trimming, with 
+less than 0.15% of reads discarded. The consistent retention rates 
+across both control and heat-treated samples suggest uniform data 
+quality. The small proportion of discarded reads is not expected to 
+affect downstream RNA mapping or differential expression analysis.
+
 ### Troubleshooting
 Several samples encountered Java IOException errors during trimming 
 due to temporary resource unavailability on the cluster. Each sample 
 was re-run individually until successful. All trimmed files were 
 verified using SeqKit to ensure completeness before proceeding to 
 mapping.
-
-### Note
-Trimmed files are stored in:
-`/home/ruixi/Genome-analysis/analyses/01_QC/rna_trimmed/`
 
 ## RNA-seq Mapping
 
@@ -757,12 +732,7 @@ done
 | Heat_treated_3 | 3,356,627 | 7.68% |
 
 ### Interpretation
-The mapping rate of 6-8% across all samples is expected, as we only 
-assembled chromosome 3 which represents approximately 6.5% of the 
-complete genome (12.4 Mb / 191 Mb). RNA-seq reads originate from 
-genes across the entire genome, so only reads from chromosome 3 genes 
-are expected to map. The consistent mapping rates across all samples 
-suggest no technical issues with the data.
+The alignment rate for all samples was between 6% and 8%. This is likely because we only assembled chromosome 3, which represents approximately 6.5% of the complete genome (12.4 Mb / 191 Mb). RNA-seq sequencing data is derived from genes across the entire genome, therefore only reads from chromosome 3 were expected to align.
 
 ## Read Counting
 
@@ -895,8 +865,8 @@ at 42°C.
 
 The volcano plot shows a symmetric distribution of up and downregulated 
 genes, with several highly significant genes showing large fold changes 
-(LFC > 5). The similar number of up and downregulated genes suggests 
-a broad transcriptional reprogramming in response to heat stress.
+(LFC > 5). The similar number of upregulated (260) and downregulated (277) 
+genes suggests that heat stress affects gene expression in both directions.
 
 These results are based on chromosome 3 only, which represents 
 approximately 6.5% of the complete genome. The DEG proportion (41%) 
@@ -928,24 +898,19 @@ elements as the major transposable element component.
 
 ### Gene Annotation
 Structural annotation with BRAKER3 predicted 1,511 genes with a gene 
-density of 12.19 genes/100 kb, comparable to the paper's reported 
-14.39 genes/100 kb. Functional annotation with eggNOGmapper successfully 
-annotated 92.2% of predicted proteins, indicating high conservation 
-of chromosome 3 genes with related plant species.
+density of 12.19 genes/100 kb, slightly lower than the paper's reported 14.39 genes/100 kb.
+Functional annotation with eggNOGmapper successfully annotated 73.5% of predicted proteins (1,393/1,894), suggesting that most predicted genes have homologs in related organisms.
 
 ### Heat Stress Response
 Differential expression analysis revealed 537 DEGs (41%) out of 1,289 
 analyzed genes, with 260 upregulated and 277 downregulated after 12 
-hours of heat treatment at 42°C. This is consistent with the original 
-paper's finding that 37.44% of genes showed differential expression 
-under heat stress. The similar proportion of up and downregulated genes 
-suggests a broad transcriptional reprogramming in response to heat stress 
-on chromosome 3.
+hours of heat treatment at 42°C. This is slightly higher than the original 
+paper's reported 37.44%. The similar number of upregulated (260) and 
+downregulated (277) genes indicates that heat stress affects gene expression 
+in both directions on chromosome 3.
 
 ### Comparison with Original Paper
-Our results are generally consistent with the original paper, with 
-differences primarily explained by the fact that we analyzed only 
-chromosome 3 instead of the complete genome:
+Our results differ from the original paper. This is because we only analyzed chromosome 3, not the entire genome:
 
 | Metric | Our result (chr3) | Paper (complete genome) |
 |--------|------------------|------------------------|
@@ -959,9 +924,8 @@ chromosome 3 instead of the complete genome:
 ### Limitations
 - Only chromosome 3 was analyzed, limiting the scope of conclusions
 - RNA-seq mapping rate was low (6-8%) due to single chromosome assembly
-- Repeat masking may be incomplete due to limited custom repeat library
-- BRAKER3 optimization step was skipped, potentially affecting gene 
-  prediction accuracy
+- Repeat masking may be incomplete due to a limited custom repeat library
+
 
 ## Questions for Grade 4
 
