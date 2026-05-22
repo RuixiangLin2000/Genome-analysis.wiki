@@ -884,7 +884,7 @@ padj < 0.1), blue points indicate significantly downregulated
 genes (LFC < -1, padj < 0.1), and grey points are not 
 significantly differentially expressed.
 
-[volcano plot image here]
+
 <img width="800" height="600" alt="volcano_plot" src="https://github.com/user-attachments/assets/2008c92d-b7d4-4d83-a250-de98948049c8" />
 
 
@@ -1009,7 +1009,7 @@ meryl statistics pilon_only_kmers.meryl
 
 ### K-mer distribution (Nanopore reads, k=15)
 
-[insert kmer_distribution.png here]
+
 <img width="800" height="600" alt="kmer_distribution" src="https://github.com/user-attachments/assets/be79494e-8a8a-4a9a-bc98-7c9654c55203" />
 
 
@@ -1063,6 +1063,7 @@ manually using meryl statistics.
 ### Discussion
 
 **1. What is a k-mer and why is it useful in assembling genomes?**
+
 A k-mer is a substring of length k from a DNA sequence. For example, 
 with k=15, every possible 15 nucleotide substring is a k-mer. K-mers 
 are useful in genome assembly because they allow us to:
@@ -1072,6 +1073,7 @@ are useful in genome assembly because they allow us to:
   the assembly
 
 **2. What does your k-mer distribution look like? Is it different from your expectations?**
+
 The 15-mer distribution from Nanopore reads shows a very steep peak 
 at low multiplicities (2-20x) that rapidly decreases and flattens out. 
 This is different from the expected bimodal distribution typically seen 
@@ -1083,6 +1085,7 @@ were used instead, the analysis gave a more reliable completeness
 estimate of 96.82%.
 
 **3. Why does Merqury use raw reads and not the assembly as "ground truth"?**
+
 Merqury uses raw reads as "ground truth" because the assembly is derived 
 from the reads and may contain errors, collapsed repeats, or missing 
 regions. The raw reads represent the actual sequenced DNA and are 
@@ -1093,6 +1096,7 @@ Merqury can identify k-mers present in the assembly but absent in the
 reads, which likely represent assembly errors.
 
 **4. Why is choosing k important?**
+
 Choosing k is important because it affects the specificity and 
 sensitivity of k-mer analysis. A small k (e.g., k=15) means shorter 
 sequences that occur more frequently by chance, leading to more false 
@@ -1137,7 +1141,7 @@ blastn \
 - Total BLAST hits: 8,601
 - Visualization performed using D-Genies with minimap2
 
-[insert synteny plot here]
+
 <img width="800" height="600" alt="map_pilon_polished_to_C_purpureus" src="https://github.com/user-attachments/assets/3c3e8d89-d75c-4f28-a018-f77ca4aa1e12" />
 
 
@@ -1161,6 +1165,7 @@ their shared evolutionary history as mosses.
 ### Discussion
 
 **1. If two regions share many homologous genes but in different orders, are they syntenic? Why/why not?**
+
 No, they are not syntenic. Synteny requires not only the presence of 
 homologous genes but also the conservation of their order and orientation 
 along the chromosome. Regions with homologous genes in different orders 
@@ -1170,6 +1175,7 @@ synteny implies that the genomic organization has been conserved
 throughout evolution.
 
 **2. Why is gene order (and not just sequence similarity) important for identifying evolutionary relationships?**
+
 Gene order provides information about chromosomal evolution that sequence 
 similarity alone cannot reveal. Conserved gene order between species 
 suggests that this genomic region has been under selective pressure to 
@@ -1181,6 +1187,7 @@ evolution, whereas conserved gene order is a more reliable indicator
 of true evolutionary relationships.
 
 **3. What does it imply if two syntenic blocks are conserved between two distantly related organisms?**
+
 Conserved syntenic blocks between distantly related organisms suggest 
 that this genomic organization has been maintained by natural selection 
 throughout a long evolutionary history. It implies that the gene order 
@@ -1191,6 +1198,7 @@ ancestral genome organization that predates the divergence of these
 two lineages.
 
 **4. In your synteny analysis with a related genome, what syntenic blocks did you find? What does it suggest?**
+
 Our BLAST analysis against *Ceratodon purpureus* identified 8,601 hits, 
 and the D-Genies dot plot showed that our chromosome 3 contigs primarily 
 align to *C. purpureus* chromosome CM026426.1. This suggests a syntenic 
