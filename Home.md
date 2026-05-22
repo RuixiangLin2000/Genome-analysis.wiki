@@ -1189,17 +1189,14 @@ The PCA plot shows clear separation between Control and Heat-treated samples alo
 
 **25. How did you sort your differential expression results? Why?**
 
-Results were sorted by log2FoldChange to identify the most strongly 
-up and downregulated genes. This is useful because large fold changes 
-are more likely to be biologically meaningful and may reveal key genes 
-in the heat stress response. Results can also be sorted by adjusted 
-p-value to prioritize the most statistically significant results.
+Results were sorted by log2FoldChange to identify the most strongly up and downregulated genes. The top upregulated gene (g549, LFC = 8.57) and top downregulated gene (g1077, LFC = -6.16) were identified this way. Sorting by fold change is useful because large fold changes are more likely to be biologically meaningful. Alternatively, results can also be sorted by adjusted p-value to prioritize statistical significance over effect size.
 
 **26. Do you need a normalization step? What would you normalize 
 against? Does DESeq do it?**
 
-Yes, normalization is necessary because different samples may have 
-different sequencing depths and library compositions. DESeq2 performs 
+Yes, standardization is necessary because different samples may have 
+different sequencing depths and library sizes, otherwise it would 
+lead to biases in comparisons between different conditions. DESeq2 performs 
 normalization automatically using the median-of-ratios method, which 
 accounts for sequencing depth and RNA composition differences between 
 samples. This is done internally when running `DESeq(dds)`.
