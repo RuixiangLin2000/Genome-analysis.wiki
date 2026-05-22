@@ -1120,17 +1120,12 @@ they differ?**
 | Gene density | 12.19 genes/100kb | 14.39 genes/100kb |
 
 We detect fewer genes because we only assembled chromosome 3 (~6.5% 
-of genome). Gene density is slightly lower, possibly because BRAKER3 
-optimization was skipped.
+of genome). Gene density is slightly lower, which may be due to different annotation methods or the use of only a subset of the genome.
 
 **18. How many genes are annotated as 'hypothetical protein'? Why is 
 that so? How would you tackle that problem?**
 
-Genes are annotated as hypothetical proteins when they have no 
-significant similarity to any characterized protein in the database. 
-This happens because the gene may be unique to *N. japonicum*, too 
-diverged from characterized proteins, or the prediction may be 
-incorrect.
+In our eggNOGmapper functional annotation, no genes were explicitly annotated as 'hypothetical protein'. Genes without functional annotations (26.5% of predicted proteins, 501/1,894) simply received no annotation rather than being labeled as hypothetical. These unannotated genes may be unique to N. japonicum, too diverged from characterized proteins, or may represent incorrect gene predictions.
 
 To tackle this problem:
 - Use more comprehensive protein databases (UniProt, NR)
@@ -1144,11 +1139,7 @@ To tackle this problem:
 **19. What percentage of your reads map back to your contigs? Why do 
 you think that is?**
 
-6-8% of RNA-seq reads mapped to our assembly. This low mapping rate 
-is expected because we only assembled chromosome 3 (~6.5% of the 
-complete genome). RNA-seq reads originate from genes across the 
-entire genome, so only reads from chromosome 3 genes are expected 
-to map.
+6-8% of RNA-seq reads mapped to our assembly (Control: 7.87%, 6.66%, 6.79%; Heat-treated: 7.03%, 6.98%, 7.68%). This low mapping rate is expected because we only assembled chromosome 3 (~6.5% of the complete genome). RNA-seq reads originate from genes across the entire genome, so only reads from chromosome 3 genes are expected to map.
 
 **20. What do you interpret from your read coverage differences 
 across the genome?**
@@ -1164,9 +1155,6 @@ No, mapping rates are consistent across replicates:
 - Control: 7.87%, 6.66%, 6.79%
 - Heat-treated: 7.03%, 6.98%, 7.68%
 
-Small variation is normal biological variation and confirms 
-reproducibility.
-
 ---
 
 ### Read Counting
@@ -1175,22 +1163,9 @@ reproducibility.
 histogram of read counts per gene)? Are most genes expressed? How 
 many counts would indicate that a gene is expressed?**
 
-A gene is generally considered expressed if it has at least 5-10 
-counts per sample. DESeq2 filtered out genes with fewer than 10 
-total counts across all samples, leaving 1,289 genes (out of 1,511) 
-for analysis. This suggests that approximately 85% of annotated genes 
-on chromosome 3 show some expression under these conditions.
-
-The count distribution can be visualized with:
-```r
-counts_data <- counts[,6:11]
-mean_counts <- rowMeans(counts_data)
-hist(log10(mean_counts + 1),
-     main="Distribution of mean read counts per gene",
-     xlab="log10(mean counts + 1)",
-     ylab="Number of genes",
-     breaks=50)
-```
+<img width="963" height="587" alt="Rplot01" src="https://github.com/user-attachments/assets/04308027-782e-4e59-94cb-0e23e8e19d2e" />
+The histogram shows a bimodal distribution. A large peak at 0 indicates that many genes have no reads mapped, likely because we only assembled chromosome 3 and the mapping rate is low (6-8%). The remaining genes show an approximately normal distribution on the log10 scale (centered around log10 = 3, corresponding to 1000 counts).
+A gene is generally considered expressed if it has at least 5-10 counts per sample. DESeq2 filtered out genes with fewer than 10 total counts across all samples, leaving 1,289 out of 1,511 genes (85%) for differential expression analysis.
 
 ---
 
