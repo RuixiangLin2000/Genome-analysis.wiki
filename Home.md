@@ -1180,20 +1180,12 @@ Differences could be due to:
 - Different annotation used (BRAKER3 vs paper's annotation)
 - We only compared control vs 12h heat treatment, while the paper 
   compared multiple time points (1h, 3h, 6h, 12h)
-- Different statistical thresholds or normalization methods
 
 **24. How do the different samples and replicates cluster together?**
 
-We expect Control replicates to cluster together and Heat-treated 
-replicates to cluster together in a PCA plot, with clear separation 
-between conditions. This would confirm that heat treatment has a 
-strong transcriptional effect and that replicates are reproducible.
+<img width="800" height="600" alt="PCA_plot" src="https://github.com/user-attachments/assets/8802a998-ee8f-4b97-8749-53e89c0996a0" />
 
-A PCA plot can be generated with:
-```r
-vsd <- vst(dds, blind=FALSE)
-plotPCA(vsd, intgroup="condition")
-```
+The PCA plot shows clear separation between Control and Heat-treated samples along PC1 (67% variance explained), confirming that heat treatment has a strong effect on gene expression. Heat-treated replicates cluster tightly together, indicating good reproducibility. However, one Control replicate appears as an outlier (separated along PC2), which may explain some of the variation observed in the differential expression analysis. PC1 and PC2 together explain 87% of the total variance.
 
 **25. How did you sort your differential expression results? Why?**
 
