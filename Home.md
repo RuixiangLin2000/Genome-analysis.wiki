@@ -1069,12 +1069,11 @@ for Nanopore reads which have higher error rates (~5-15%) compared to Illumina r
 **13. How does your assembly compare with the reference assembly? 
 What could have caused the differences?**
 
-Our assembly (12.4 Mb, 16 contigs, N50 2.4 Mb) is smaller than 
-expected for chromosome 3. Differences could be caused by:
-- Repetitive regions that could not be resolved
-- The `--genome-size` parameter (16m) may have been slightly 
-  underestimated
-- Some genomic regions may have insufficient coverage
+Compared to the complete genome assembly in the original paper (191.61 Mb, 14 chromosomes, contig N50 6.60 Mb), our chromosome 3 assembly (12.4 Mb, 16 contigs, N50 2.4 Mb) is smaller and more fragmented. Differences could be caused by:
+
+- We only assembled a subset of the data (chromosome 3 only)
+- Repetitive regions that could not be fully resolved
+- The --genome-size parameter (16m) may have been slightly underestimated
 
 **14. Do you think your assembly is better/worse than the public one?**
 
@@ -1085,9 +1084,8 @@ Our assembly is worse than the published assembly because:
   chromosome-level assembly, while ours consists of 16 contigs
 - The published BUSCO completeness is ~97% while ours is 8.7%
 
-However, our assembly metrics (GC content 41.65% vs 41.86%, gene 
-density 12.19 vs 14.39 genes/100kb) are comparable, suggesting 
-similar sequence-level quality.
+However, the GC content of our assembly (41.65%) is close to the published value (41.86%), 
+suggesting that the sequence composition is similar at the base level.
 
 ---
 
@@ -1096,17 +1094,9 @@ similar sequence-level quality.
 **15. What types of features are detected by the software? Would you 
 trust the prediction of some features over others and why?**
 
-BRAKER3 predicts: genes, transcripts, exons, CDS, start/stop codons, 
-and introns.
-
-More trusted predictions:
-- Supported by both RNA-seq and protein homology evidence
-- Complete gene structures with proper boundaries
-- Genes in non-repetitive regions
-
-Less trusted predictions:
-- Genes with no RNA-seq or protein support
-- Very short or single-exon genes in repeat regions
+BRAKER3 predicts gene structures including genes, transcripts, exons, CDS (coding sequences), introns, and start/stop codons.
+Predictions supported by both RNA-seq expression evidence and protein homology are more reliable, as they have two independent lines of evidence. Complete gene structures with proper start and stop codons are also more trustworthy than partial predictions, as incomplete gene structures may indicate assembly gaps or annotation errors.
+On the other hand, predictions with no RNA-seq or protein support are less reliable, as are very short genes or single-exon genes located in repetitive regions, which may represent annotation artefacts.
 
 **16. How can you evaluate the quality of the obtained functional 
 annotation?**
@@ -1117,8 +1107,7 @@ Quality can be evaluated by:
 - **E-value distribution**: lower e-values indicate more reliable 
   annotations
 - **GO term coverage**: diversity of biological processes represented
-- **Comparison with known biology**: heat stress response genes 
-  should be present
+
 
 **17. How many features of each kind are detected in your contigs? 
 Do you detect the same number of features as the authors? How do 
