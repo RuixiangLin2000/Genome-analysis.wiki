@@ -1244,19 +1244,30 @@ The following steps require long computation times and should be submitted as **
 ```
 Genome-analysis/
 ├── raw_data/
-│   ├── genomics_chr3/     # soft links to Nanopore, Illumina, Hi-C
-│   ├── transcriptomic/    # soft links to RNA-seq data
-│   └── whole_genome/      # soft links to WGS Illumina data
+│   ├── genomics_chr3/          # soft links to Nanopore, Illumina, Hi-C reads
+│   ├── transcriptomic/         # soft links to RNA-seq data
+│   └── whole_genome/           # soft links to WGS Illumina data
 ├── analyses/
-│   ├── 01_QC/
-│   ├── 02_assembly/
-│   ├── 03_polishing/
-│   ├── 04_evaluation/
-│   ├── 05_masking/
-│   ├── 06_annotation/
-│   └── 07_DE_analysis/
-├── code/                  # all scripts and sbatch files
-└── data/
-
+│   ├── 01_QC/                  # FastQC reports, trimmed reads
+│   ├── 02_assembly/            # Flye assembly results (v1 and v2)
+│   ├── 03_polishing/           # BWA + Pilon results (v1)
+│   ├── 03_polishing_v2/        # BWA + Pilon results (v2, final)
+│   ├── 04_evaluation/          # QUAST + BUSCO results
+│   ├── 05_masking/             # RepeatMasker results (v1)
+│   ├── 05_masking_v2/          # RepeatMasker results (v2, final)
+│   ├── 06_annotation/          # BRAKER3 results (--skipOptimize)
+│   ├── 06_annotation_v2/       # BRAKER3 results (final, 8 cores)
+│   ├── 06_rna_mapping/         # HISAT2 mapping results
+│   ├── 07_functional_annotation/ # eggNOGmapper results
+│   ├── 08_read_counting/       # featureCounts results
+│   ├── 09_merqury/             # Merqury assembly evaluation
+│   └── 10_synteny/             # Synteny analysis with C. purpureus
+├── code/                       # all sbatch scripts
+├── bin/
+│   └── augustus_config/        # AUGUSTUS configuration files
+├── data/
+│   └── reference/              # C. purpureus protein sequences
+└── resources/
+    └── eggnog-mapper/          # eggNOG database symlinks
 ```
 
