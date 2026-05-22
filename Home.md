@@ -968,6 +968,7 @@ chromosome 3 instead of the complete genome:
 ### Reads Quality Control
 
 **1. How is the quality of your data?**
+
 The quality of the Illumina genomic data is high. FastQC showed that 
 per base sequence quality scores remained consistently in the green 
 zone (Q35-36) throughout the read length, with no poor quality 
@@ -976,6 +977,7 @@ genome GC content (41.86%). No adapter contamination was detected.
 
 **2. What can generate the "fails" in FastQC that you observe in your 
 data? Can these cause any problems during subsequent analyses?**
+
 Three warnings were observed:
 - **Per base sequence content**: caused by random priming bias at the 
   start of reads during Illumina library preparation. This is a known 
@@ -994,10 +996,12 @@ analyses such as genome assembly or polishing.
 ### Reads Preprocessing
 
 **3. How many reads have been discarded after trimming?**
+
 6,777 read pairs (0.03%) were discarded after Trimmomatic trimming. 
 98.84% of read pairs survived as both surviving pairs.
 
 **4. How can this affect your future analyses and results?**
+
 The minimal number of discarded reads (0.03%) has negligible impact 
 on downstream analyses. The high retention rate ensures sufficient 
 coverage for genome polishing with Pilon. If more reads had been 
@@ -1005,6 +1009,7 @@ discarded, it could reduce sequencing coverage and potentially affect
 assembly quality.
 
 **5. How is the quality of your data after trimming?**
+
 Data quality remained high after trimming. Per base sequence quality 
 scores stayed in the green zone (Q35-36), GC content remained at 41%, 
 and no poor quality sequences were detected. The minimum read length 
@@ -1013,6 +1018,7 @@ trimming was applied.
 
 **6. What quality threshold did you choose for the leading/trailing/
 slidingwindow parameters, and why?**
+
 Standard parameters from Trimmomatic documentation were used:
 - LEADING:3 and TRAILING:3 — removes bases with quality below Q3 
   from read ends
@@ -1029,6 +1035,7 @@ already of high quality, so aggressive trimming was not necessary.
 
 **7. What information can you get from the plots and reports given by 
 the assembler (if you get any)?**
+
 Flye provides assembly statistics in the final log and 
 `assembly_info.txt`:
 - Total assembly length (12.4 Mb)
@@ -1043,6 +1050,7 @@ assembly quality.
 
 **8. What intermediate steps generate informative output about the 
 assembly?**
+
 Flye generates informative output at several stages:
 - **Configure stage**: reports total read length, reads N50/N90, 
   and minimum overlap
@@ -1058,6 +1066,7 @@ informative, showing the assembly before internal polishing
 (53 contigs, 21.6 Mb).
 
 **9. How many contigs do you expect? How many do you obtain?**
+
 Based on the complete genome having 14 chromosomes, ideally we would 
 expect 1 contig representing chromosome 3. We obtained 16 contigs 
 with a total length of 12.4 Mb. The higher number than expected is 
@@ -1067,6 +1076,7 @@ reads, resulting in assembly breaks.
 **10. Do you expect the same result between different assemblers, for 
 the same data? If you tried different assemblers, what differences do 
 you see in the result and why do you think that is?**
+
 No, different assemblers would likely produce different results even 
 with the same data. Different assemblers use different algorithms — 
 Flye uses a repeat graph approach while Canu uses an 
@@ -1077,6 +1087,7 @@ comparison was made.
 
 **11. What are the k-mers? What are the problems and benefits of 
 choosing a small or a large k-mer?**
+
 K-mers are substrings of length k from a DNA sequence.
 
 **Small k (e.g., k=15):**
@@ -1090,6 +1101,7 @@ K-mers are substrings of length k from a DNA sequence.
 
 **12. Some assemblers can include a read-correction step before doing 
 the assembly. What is this step doing?**
+
 Read correction identifies and fixes sequencing errors in the raw 
 reads before assembly by comparing reads to each other. If many reads 
 agree on a particular base but one read has a different base, the 
@@ -1103,6 +1115,7 @@ especially important for Nanopore reads which have higher error rates
 
 **13. How does your assembly compare with the reference assembly? 
 What could have caused the differences?**
+
 Our assembly (12.4 Mb, 16 contigs, N50 2.4 Mb) is smaller than 
 expected for chromosome 3. Differences could be caused by:
 - Repetitive regions that could not be resolved
@@ -1111,6 +1124,7 @@ expected for chromosome 3. Differences could be caused by:
 - Some genomic regions may have insufficient coverage
 
 **14. Do you think your assembly is better/worse than the public one?**
+
 Our assembly is worse than the published assembly because:
 - The published assembly covers the complete genome (191 Mb) while 
   ours covers only part of chromosome 3 (12.4 Mb)
@@ -1128,6 +1142,7 @@ similar sequence-level quality.
 
 **15. What types of features are detected by the software? Would you 
 trust the prediction of some features over others and why?**
+
 BRAKER3 predicts: genes, transcripts, exons, CDS, start/stop codons, 
 and introns.
 
@@ -1142,6 +1157,7 @@ Less trusted predictions:
 
 **16. How can you evaluate the quality of the obtained functional 
 annotation?**
+
 Quality can be evaluated by:
 - **Annotation rate**: 73.5% of proteins (1,393/1,894) received 
   functional annotations
@@ -1167,6 +1183,7 @@ optimization was skipped.
 
 **18. How many genes are annotated as 'hypothetical protein'? Why is 
 that so? How would you tackle that problem?**
+
 Genes are annotated as hypothetical proteins when they have no 
 significant similarity to any characterized protein in the database. 
 This happens because the gene may be unique to *N. japonicum*, too 
@@ -1184,6 +1201,7 @@ To tackle this problem:
 
 **19. What percentage of your reads map back to your contigs? Why do 
 you think that is?**
+
 6-8% of RNA-seq reads mapped to our assembly. This low mapping rate 
 is expected because we only assembled chromosome 3 (~6.5% of the 
 complete genome). RNA-seq reads originate from genes across the 
@@ -1192,12 +1210,14 @@ to map.
 
 **20. What do you interpret from your read coverage differences 
 across the genome?**
+
 Coverage differences can indicate:
 - **High coverage**: repetitive elements or highly expressed genes
 - **Low coverage**: unique sequences or poorly expressed regions
 - **No coverage**: assembly gaps or regions absent from RNA-seq samples
 
 **21. Do you see big differences between replicates?**
+
 No, mapping rates are consistent across replicates:
 - Control: 7.87%, 6.66%, 6.79%
 - Heat-treated: 7.03%, 6.98%, 7.68%
@@ -1212,6 +1232,7 @@ reproducibility.
 **22. What is the distribution of the counts per gene (plot a 
 histogram of read counts per gene)? Are most genes expressed? How 
 many counts would indicate that a gene is expressed?**
+
 A gene is generally considered expressed if it has at least 5-10 
 counts per sample. DESeq2 filtered out genes with fewer than 10 
 total counts across all samples, leaving 1,289 genes (out of 1,511) 
@@ -1235,6 +1256,7 @@ hist(log10(mean_counts + 1),
 
 **23. If your expression results differ from those in the published 
 article, why could it be?**
+
 Our results (41% DEGs) are slightly higher than the paper (37.44%). 
 Differences could be due to:
 - We only analyzed chromosome 3, not the complete genome
@@ -1244,6 +1266,7 @@ Differences could be due to:
 - Different statistical thresholds or normalization methods
 
 **24. How do the different samples and replicates cluster together?**
+
 We expect Control replicates to cluster together and Heat-treated 
 replicates to cluster together in a PCA plot, with clear separation 
 between conditions. This would confirm that heat treatment has a 
@@ -1256,6 +1279,7 @@ plotPCA(vsd, intgroup="condition")
 ```
 
 **25. How did you sort your differential expression results? Why?**
+
 Results were sorted by log2FoldChange to identify the most strongly 
 up and downregulated genes. This is useful because large fold changes 
 are more likely to be biologically meaningful and may reveal key genes 
@@ -1264,6 +1288,7 @@ p-value to prioritize the most statistically significant results.
 
 **26. Do you need a normalization step? What would you normalize 
 against? Does DESeq do it?**
+
 Yes, normalization is necessary because different samples may have 
 different sequencing depths and library compositions. DESeq2 performs 
 normalization automatically using the median-of-ratios method, which 
@@ -1272,6 +1297,7 @@ samples. This is done internally when running `DESeq(dds)`.
 
 **27. What would you do to increase the statistical power of your 
 expression analysis?**
+
 To increase statistical power:
 - **More replicates**: we only have 3 replicates per condition
 - **More time points**: comparing multiple heat treatment durations 
