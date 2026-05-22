@@ -1283,15 +1283,10 @@ The true genome k-mers are expected around the mean coverage depth
 ### Interpretation
 
 **Completeness (96.82%):**
-96.82% of the assembly k-mers are supported by Illumina reads, 
-indicating that the assembly is highly complete. Only 3.18% of 
-assembly k-mers were not found in the Illumina reads, suggesting 
-very few assembly errors or gaps.
+96.82% of the assembly k-mers are supported by Illumina reads. The remaining 3.18% of k-mers were found only in the assembly and not in the Illumina reads, which may represent assembly errors, regions with insufficient Illumina coverage, or sequences specific to the Nanopore reads.
 
 **QV score (14.98):**
-The QV score of ~15 indicates approximately 3 errors per 100 bp. 
-This is lower than the typical high-quality assembly threshold 
-(QV > 40), which is expected because:
+The QV score of ~15 indicates approximately 3 errors per 100 bp. This is lower than the typical high-quality assembly threshold (QV > 40), which is expected because:
 - The base assembly was generated from Nanopore reads, which have 
   a higher error rate than Illumina reads
 - Only one round of Pilon polishing was performed
@@ -1303,7 +1298,7 @@ The Nanopore k-mer distribution was not suitable for QV calculation
 due to the high error rate of Nanopore sequencing, which produces 
 many unique error k-mers. Illumina reads were used instead as they 
 have much lower error rates (~0.1%), providing a more reliable 
-"ground truth" for assembly evaluation.
+for assembly evaluation.
 
 ### Note
 The Merqury spectra-cn plots could not be generated due to a 
@@ -1325,15 +1320,9 @@ are useful in genome assembly because they allow us to:
 
 **2. What does your k-mer distribution look like? Is it different from your expectations?**
 
-The 15-mer distribution from Nanopore reads shows a very steep peak 
-at low multiplicities (2-20x) that rapidly decreases and flattens out. 
-This is different from the expected bimodal distribution typically seen 
-with Illumina data, where there is a clear peak corresponding to the 
-mean coverage depth. The unusual distribution is expected for Nanopore 
-data due to its higher error rate (~10-15%), which generates many unique 
-error k-mers appearing only once or twice. When Illumina reads (k=21) 
-were used instead, the analysis gave a more reliable completeness 
-estimate of 96.82%.
+<img width="800" height="600" alt="kmer_distribution" src="https://github.com/user-attachments/assets/c336a990-d0a6-4455-8e07-2f87a71d36d2" />
+
+The 15-mer distribution from Nanopore reads shows a very steep peak at low multiplicities (2-20x) that rapidly decreases and flattens out at higher multiplicities. This differs from the typical bimodal distribution seen with Illumina data, where a clear peak at the mean coverage depth is visible. The steep low-multiplicity peak is characteristic of Nanopore data due to its higher error rate (~10-15%), which generates many unique error k-mers that appear only once or twice. The true genome k-mers are expected around the mean coverage depth (598x) but are not clearly visible due to the dominance of error k-mers. When Illumina reads (k=21) were used instead, the results were more interpretable, giving a completeness estimate of 96.82%.
 
 **3. Why does Merqury use raw reads and not the assembly as "ground truth"?**
 
@@ -1397,21 +1386,9 @@ blastn \
 
 
 ### Interpretation
-The dot plot shows that our chromosome 3 contigs primarily align to 
-*C. purpureus* chromosome CM026426.1, suggesting a syntenic 
-relationship between these regions. This is consistent with the 
-original paper which identified synteny between *N. japonicum* and 
-*C. purpureus* chromosomes.
-
-The yellow scattered points throughout the plot represent low-similarity 
-alignments, likely from repetitive sequences or assembly fragmentation. 
-A vertical cluster of points at ~88.5 Mb in the reference genome 
-indicates a repeat-rich region, possibly rDNA or transposon-enriched 
-areas, where multiple contigs align to the same position.
-
-The overall synteny pattern confirms that chromosome 3 of *N. japonicum* 
-shares conserved genomic regions with *C. purpureus*, consistent with 
-their shared evolutionary history as mosses.
+The plot reveals that contigs from our chromosome 3 assembly align predominantly to C. purpureus chromosome CM026426.1, pointing to a possible syntenic relationship between these genomic regions. This pattern is consistent with findings from the original paper, which reported synteny between N. japonicum and C. purpureus chromosomes.
+The yellow scattered points throughout the plot likely represent low-similarity alignments from repetitive sequences or assembly fragmentation. A vertical cluster of points at ~88.5 Mb in the reference genome indicates a repeat-rich region, possibly rDNA or transposon-enriched areas, where multiple contigs align to the same position.
+The overall synteny pattern suggests that chromosome 3 of N. japonicum shares conserved genomic regions with C. purpureus, which is expected given their shared evolutionary history as mosses. However, since the sequence alignments in most regions of the figure are relatively sparse and the similarity is low, careful interpretation is required, and a more complete assembly is needed to draw more reliable conclusions about the degree of homology.
 
 ### Discussion
 
@@ -1428,14 +1405,14 @@ throughout evolution.
 **2. Why is gene order (and not just sequence similarity) important for identifying evolutionary relationships?**
 
 Gene order provides information about chromosomal evolution that sequence 
-similarity alone cannot reveal. Conserved gene order between species 
+similarity cannot reveal. Conserved gene order between species 
 suggests that this genomic region has been under selective pressure to 
 maintain its organization, possibly due to co-regulation of adjacent 
 genes or functional constraints. Additionally, chromosomal rearrangements 
 are relatively rare events, so shared gene order is strong evidence of 
-common ancestry. Sequence similarity can arise through convergent 
-evolution, whereas conserved gene order is a more reliable indicator 
-of true evolutionary relationships.
+common ancestry. Sequence similarity alone cannot distinguish between 
+homology from a common ancestor and independent acquisition, whereas 
+conserved gene order is a more reliable indicator of true evolutionary relationships.
 
 **3. What does it imply if two syntenic blocks are conserved between two distantly related organisms?**
 
@@ -1443,10 +1420,10 @@ Conserved syntenic blocks between distantly related organisms suggest
 that this genomic organization has been maintained by natural selection 
 throughout a long evolutionary history. It implies that the gene order 
 in these blocks is functionally important, possibly because the genes 
-are co-regulated, their protein products interact, or rearrangement of 
-this region would be deleterious. It also provides evidence of a common 
-ancestral genome organization that predates the divergence of these 
-two lineages.
+are co-regulated, or their protein products interact, and rearrangement 
+of this region may therefore be deleterious. It also provides 
+evidence of a common ancestral genome organization that predates 
+the divergence of these two lineages.
 
 **4. In your synteny analysis with a related genome, what syntenic blocks did you find? What does it suggest?**
 
@@ -1455,11 +1432,8 @@ and the D-Genies dot plot showed that our chromosome 3 contigs primarily
 align to *C. purpureus* chromosome CM026426.1. This suggests a syntenic 
 relationship between chromosome 3 of *N. japonicum* and this chromosome 
 of *C. purpureus*. The conservation of syntenic blocks between these 
-two moss species is consistent with their shared evolutionary history 
-and supports the findings of Zhou et al. (2023), which also identified 
-synteny between *N. japonicum* and *C. purpureus*. A vertical cluster 
-of alignments at ~88.5 Mb in the reference genome likely represents a 
-repeat-rich region such as rDNA or transposon-enriched areas.
+two moss species is expected due to their shared evolutionary history.
+
 
 
 # Time frame
