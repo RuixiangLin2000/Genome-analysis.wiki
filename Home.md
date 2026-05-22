@@ -1274,9 +1274,7 @@ To increase statistical power:
   negatives
 
 
-## Extra analyses (optional, for higher grade)
-- Assembly Evaluation with Merqury
-- Plotting Synteny with a Related Genome
+## Questions for grade 5  
 
 ## Assembly Evaluation with Merqury
 
