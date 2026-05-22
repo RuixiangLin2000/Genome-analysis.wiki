@@ -933,27 +933,22 @@ Our results differ from the original paper. This is because we only analyzed chr
 
 **1. How is the quality of your data?**
 
-The quality of the Illumina genomic data is high. FastQC showed that 
-per base sequence quality scores remained consistently in the green 
-zone (Q35-36) throughout the read length, with no poor quality 
-sequences detected. GC content (41%) is consistent with the reported 
-genome GC content (41.86%). No adapter contamination was detected.
+The quality of both the Illumina genomic and RNA-seq data is high. 
+FastQC showed that per base sequence quality scores remained consistently 
+in the green zone (Q35-36) throughout the read length, with no poor 
+quality sequences detected in any of the 6 samples. GC content of the 
+genomic data (41%) is close to the reported genome GC content (41.86%). 
+No adapter contamination was detected in any sample.
 
 **2. What can generate the "fails" in FastQC that you observe in your 
 data? Can these cause any problems during subsequent analyses?**
 
 Three warnings were observed:
-- **Per base sequence content**: caused by random priming bias at the 
-  start of reads during Illumina library preparation. This is a known 
-  artefact and does not affect downstream analyses.
-- **Sequence Length Distribution**: reads range from 30-150 bp due to 
-  trimming. Not a concern.
-- **Sequence Duplication Levels**: ~67% of sequences remaining if 
-  deduplicated. This is expected in whole genome sequencing due to 
-  high sequencing depth and does not indicate a problem.
+- **Per base sequence content**: The first ~9 bases show fluctuation in nucleotide composition, which is a known artefact of random priming during Illumina library preparation and is not a concern for downstream analyses.
+- **Sequence Length Distribution**: Read lengths range from 30-150 bp, which is normal for this paired-end library type.
+- **Sequence Duplication Levels**: ~67% of sequences would remain after deduplication. In whole genome sequencing, this level of duplication is expected due to the high sequencing depth (multiple reads covering the same genomic regions) and does not indicate a technical problem.
 
-None of these warnings are expected to cause problems in downstream 
-analyses such as genome assembly or polishing.
+None of these warnings are expected to cause problems in downstream analyses.
 
 ---
 
@@ -966,7 +961,7 @@ analyses such as genome assembly or polishing.
 
 **4. How can this affect your future analyses and results?**
 
-The minimal number of discarded reads (0.03%) has negligible impact 
+The minimal number of discarded reads (0.03%) has a negligible impact 
 on downstream analyses. The high retention rate ensures sufficient 
 coverage for genome polishing with Pilon. If more reads had been 
 discarded, it could reduce sequencing coverage and potentially affect 
@@ -977,8 +972,9 @@ assembly quality.
 Data quality remained high after trimming. Per base sequence quality 
 scores stayed in the green zone (Q35-36), GC content remained at 41%, 
 and no poor quality sequences were detected. The minimum read length 
-increased from 30 bp to 36 bp (MINLEN:36 parameter), confirming 
-trimming was applied.
+increased from 30 bp to 36 bp (MINLEN:36 parameter). The difference 
+between the results before and after pruning was minimal, indicating 
+that the original data itself was of good quality.
 
 **6. What quality threshold did you choose for the leading/trailing/
 slidingwindow parameters, and why?**
@@ -1006,7 +1002,6 @@ Flye provides assembly statistics in the final log and
 - Number of contigs (16)
 - N50 (2.4 Mb)
 - Mean coverage (598x)
-- Number of scaffold connections
 
 These statistics give information about assembly continuity and 
 completeness. The high N50 and low contig number suggest good 
@@ -1031,22 +1026,17 @@ informative, showing the assembly before internal polishing
 
 **9. How many contigs do you expect? How many do you obtain?**
 
-Based on the complete genome having 14 chromosomes, ideally we would 
-expect 1 contig representing chromosome 3. We obtained 16 contigs 
-with a total length of 12.4 Mb. The higher number than expected is 
-due to repetitive regions that are difficult to span with Nanopore 
-reads, resulting in assembly breaks.
+We expected a small number of contigs. 16 contigs with a total 
+length of 12.4 Mb is what we obtained. I am not sure if this is the expected number.
 
 **10. Do you expect the same result between different assemblers, for 
 the same data? If you tried different assemblers, what differences do 
 you see in the result and why do you think that is?**
 
 No, different assemblers would likely produce different results even 
-with the same data. Different assemblers use different algorithms — 
-Flye uses a repeat graph approach while Canu uses an 
-overlap-layout-consensus approach. Differences would be seen in 
-contig number, N50, total assembly length, and how repetitive regions 
-are handled. Only Flye was used in this project, so no direct 
+with the same data. Different assemblers use different algorithms. 
+Differences would be seen in contig number, N50, total assembly length, 
+and how repetitive regions are handled. Only Flye was used in this project, so no direct 
 comparison was made.
 
 **11. What are the k-mers? What are the problems and benefits of 
@@ -1066,12 +1056,11 @@ K-mers are substrings of length k from a DNA sequence.
 **12. Some assemblers can include a read-correction step before doing 
 the assembly. What is this step doing?**
 
-Read correction identifies and fixes sequencing errors in the raw 
-reads before assembly by comparing reads to each other. If many reads 
-agree on a particular base but one read has a different base, the 
-different base is likely a sequencing error and is corrected. This is 
-especially important for Nanopore reads which have higher error rates 
-(~5-15%) compared to Illumina reads (~0.1%).
+Read correction identifies and corrects sequencing errors in the raw 
+reads before assembly by comparing reads. If multiple reads are identical 
+at a specific base, but one read differs, that differing base is likely 
+a sequencing error and needs correction. This is especially important 
+for Nanopore reads which have higher error rates (~5-15%) compared to Illumina reads (~0.1%).
 
 ---
 
