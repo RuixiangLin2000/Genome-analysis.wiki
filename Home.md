@@ -177,8 +177,7 @@ suggests the data may have undergone preprocessing, which is consistent with the
 by the absence of adapter contamination and high base quality scores 
 observed in the pre-trimming FastQC report.
 
-The trimmed reads are ready for use in downstream analyses (Pilon 
-assembly polishing).
+
 
 
 ## Genome Assembly
@@ -274,6 +273,65 @@ with `--genome-size 16m`, resulting in a more complete assembly of
 automatically estimated the genome size and filtered out contigs 
 it considered less important, resulting in only 1 contig. 
 
+## Assembly Polishing
+
+### Tools
+BWA v0.7.19 and Pilon v1.24
+
+### Rationale
+Nanopore sequencing has a higher error rate compared to Illumina 
+sequencing, particularly in homopolymer regions. Pilon was used to 
+correct remaining errors in the Flye assembly using high-accuracy 
+Illumina short reads. BWA was first used to map the trimmed Illumina 
+reads to the assembly, generating a BAM file required by Pilon.
+
+### Commands
+
+```bash
+# Step 1: Index the assembly and map Illumina reads with BWA
+bwa index /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3_v2/assembly.fasta
+
+bwa mem -t 2 \
+  /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3_v2/assembly.fasta \
+  /home/ruixi/Genome-analysis/analyses/01_QC/trimmed/chr3_illumina_R1_trimmed.fastq.gz \
+  /home/ruixi/Genome-analysis/analyses/01_QC/trimmed/chr3_illumina_R2_trimmed.fastq.gz \
+  | samtools sort -@ 2 -o /home/ruixi/Genome-analysis/analyses/03_polishing_v2/illumina_mapped.bam
+
+samtools index /home/ruixi/Genome-analysis/analyses/03_polishing_v2/illumina_mapped.bam
+
+# Step 2: Polish assembly with Pilon
+java -Xmx96G -jar $EBROOTPILON/pilon.jar \
+  --genome /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3_v2/assembly.fasta \
+  --frags /home/ruixi/Genome-analysis/analyses/03_polishing_v2/illumina_mapped.bam \
+  --output pilon_polished \
+  --outdir /home/ruixi/Genome-analysis/analyses/03_polishing_v2/pilon_output \
+  --threads 2
+```
+
+### Parameters
+| Parameter | Value | Rationale |
+|-----------|-------|-----------|
+| `bwa mem -t` | 2 | Number of threads |
+| `samtools sort -@` | 2 | Number of threads for sorting |
+| `java -Xmx96G` | 96G | Maximum memory allocated to Pilon |
+| `--frags` | `illumina_mapped.bam` | Paired-end Illumina reads mapped to assembly |
+| `--threads` | 2 | Maximum allowed cores on UPPMAX |
+
+### Results
+| Metric | Pre-polish | Post-polish |
+|--------|------------|-------------|
+| Total length | 12,410,309 bp | 12,434,559 bp |
+| # contigs | 16 | 16 |
+| N50 | 2,402,726 bp | 2,407,163 bp |
+| GC (%) | 41.79% | 41.65% |
+| N's per 100 kbp | 0.00 | 0.00 |
+
+### Interpretation
+Pilon increased the total assembly length by 24,250 bp, correcting 
+sequencing errors introduced by Nanopore sequencing. The number of 
+contigs remained the same (16), and N50 slightly improved. The minimal changes observed are expected, as the 
+Flye assembly was already of high quality.
+
 ## Assembly Evaluation
 
 ### Tools
@@ -353,64 +411,7 @@ a significant improvement (8.7%, 37/425), confirming that the
 assembly. No fragmented BUSCOs were found, suggesting that the genes 
 present are fully assembled.
 
-## Assembly Polishing
 
-### Tools
-BWA v0.7.19 and Pilon v1.24
-
-### Rationale
-Nanopore sequencing has a higher error rate compared to Illumina 
-sequencing, particularly in homopolymer regions. Pilon was used to 
-correct remaining errors in the Flye assembly using high-accuracy 
-Illumina short reads. BWA was first used to map the trimmed Illumina 
-reads to the assembly, generating a BAM file required by Pilon.
-
-### Commands
-
-```bash
-# Step 1: Index the assembly and map Illumina reads with BWA
-bwa index /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3_v2/assembly.fasta
-
-bwa mem -t 2 \
-  /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3_v2/assembly.fasta \
-  /home/ruixi/Genome-analysis/analyses/01_QC/trimmed/chr3_illumina_R1_trimmed.fastq.gz \
-  /home/ruixi/Genome-analysis/analyses/01_QC/trimmed/chr3_illumina_R2_trimmed.fastq.gz \
-  | samtools sort -@ 2 -o /home/ruixi/Genome-analysis/analyses/03_polishing_v2/illumina_mapped.bam
-
-samtools index /home/ruixi/Genome-analysis/analyses/03_polishing_v2/illumina_mapped.bam
-
-# Step 2: Polish assembly with Pilon
-java -Xmx96G -jar $EBROOTPILON/pilon.jar \
-  --genome /home/ruixi/Genome-analysis/analyses/02_assembly/flye_chr3_v2/assembly.fasta \
-  --frags /home/ruixi/Genome-analysis/analyses/03_polishing_v2/illumina_mapped.bam \
-  --output pilon_polished \
-  --outdir /home/ruixi/Genome-analysis/analyses/03_polishing_v2/pilon_output \
-  --threads 2
-```
-
-### Parameters
-| Parameter | Value | Rationale |
-|-----------|-------|-----------|
-| `bwa mem -t` | 2 | Number of threads |
-| `samtools sort -@` | 2 | Number of threads for sorting |
-| `java -Xmx96G` | 96G | Maximum memory allocated to Pilon |
-| `--frags` | `illumina_mapped.bam` | Paired-end Illumina reads mapped to assembly |
-| `--threads` | 2 | Maximum allowed cores on UPPMAX |
-
-### Results
-| Metric | Pre-polish | Post-polish |
-|--------|------------|-------------|
-| Total length | 12,410,309 bp | 12,434,559 bp |
-| # contigs | 16 | 16 |
-| N50 | 2,402,726 bp | 2,407,163 bp |
-| GC (%) | 41.79% | 41.65% |
-| N's per 100 kbp | 0.00 | 0.00 |
-
-### Interpretation
-Pilon increased the total assembly length by 24,250 bp, correcting 
-sequencing errors introduced by Nanopore sequencing. The number of 
-contigs remained the same (16), and N50 slightly improved. The minimal changes observed are expected, as the 
-Flye assembly was already of high quality.
 
 ## Repeat Masking
 
