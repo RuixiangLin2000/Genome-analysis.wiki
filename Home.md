@@ -627,7 +627,7 @@ emapper.py \
 |--------|-------|
 | Input proteins | 1,894 |
 | Successfully annotated | 1,393 |
-| Annotation rate | 92.2% |
+| Annotation rate | 73.5% |
 
 ### Output files
 - `braker_eggnog.emapper.annotations` — functional annotations including GO terms, KEGG pathways
