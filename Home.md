@@ -1387,9 +1387,11 @@ blastn \
 
 
 ### Interpretation
-The plot reveals that contigs from our chromosome 3 assembly align predominantly to C. purpureus chromosome CM026426.1, pointing to a possible syntenic relationship between these genomic regions. This pattern is consistent with findings from the original paper, which reported synteny between N. japonicum and C. purpureus chromosomes.
-The yellow scattered points throughout the plot likely represent low-similarity alignments from repetitive sequences or assembly fragmentation. A vertical cluster of points at ~88.5 Mb in the reference genome indicates a repeat-rich region, possibly rDNA or transposon-enriched areas, where multiple contigs align to the same position.
-The overall synteny pattern suggests that chromosome 3 of N. japonicum shares conserved genomic regions with C. purpureus, which is expected given their shared evolutionary history as mosses. However, since the sequence alignments in most regions of the figure are relatively sparse and the similarity is low, careful interpretation is required, and a more complete assembly is needed to draw more reliable conclusions about the degree of homology.
+Although our scatter plot did not reveal clear homologous segments—likely due to the fragmented nature of our contig-level assembly—the original study reported extensive homology between the chromosomes of *C. purpureus* and *N. japonicum*. 
+
+The scattered yellow dots in the plot likely reflect low similarity alignments due to repetitive sequences or assembly fragmentation, rather than true orthologous relationships. Notably, the vertical alignment clusters at approximately 80–100 Mb on CM026424.1 indicate the presence of a region rich in repetitive sequences—possibly rDNA arrays or transposon-dense sites—where multiple contigs converge at the same reference coordinates.
+
+The sparse and low-consistency signals in most areas of the figure also demonstrate the limitations of our current assembly. More continuous assemblies are needed to draw more robust conclusions about homology and structural degree.
 
 ### Discussion
 
@@ -1428,12 +1430,8 @@ the divergence of these two lineages.
 
 **4. In your synteny analysis with a related genome, what syntenic blocks did you find? What does it suggest?**
 
-Our BLAST analysis against *Ceratodon purpureus* identified 8,601 hits, 
-and the D-Genies dot plot showed that our chromosome 3 contigs primarily 
-align to *C. purpureus* chromosome CM026426.1. This suggests a syntenic 
-relationship between chromosome 3 of *N. japonicum* and this chromosome 
-of *C. purpureus*. The conservation of syntenic blocks between these 
-two moss species is expected due to their shared evolutionary history.
+Our BLAST analysis against Ceratodon purpureus identified 8,601 hits. However, the D-Genies dot plot did not reveal clear syntenic blocks, likely due to the fragmented nature of our contig-level assembly — continuous diagonal lines, which would indicate conserved collinearity, were absent. The alignments observed were largely sparse and low-similarity, with a notable vertical cluster at ~80–100 Mb on CM026424.1, suggesting a repeat-rich region where multiple contigs converge on the same reference coordinates.
+That said, the original study reported extensive synteny between N. japonicum and C. purpureus chromosomes. A more contiguous chromosome-level assembly would be required to properly visualize and confirm syntenic relationships between these two moss species.
 
 
 
